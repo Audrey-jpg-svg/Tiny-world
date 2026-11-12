@@ -272,7 +272,7 @@
   #monthuni .back{z-index:5}
   #mhead{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));text-align:center;pointer-events:none;display:flex;flex-direction:column;gap:10px;align-items:center}
   #mhead b{font:400 clamp(15px,1.8vw,20px)/1.1 'Bitcount Single','SUITE',sans-serif}   /* 로고(높이 46px)보다 작게 */
-  #mhead span{font-size:13px;color:var(--dim)}
+  #mhead span{position:fixed;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--dim)}   /* 설명은 화면 맨 아래 중앙 */
   #mfield{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab}
   #mtrack{position:absolute;left:0;top:0;height:100%;will-change:transform}
   .mlines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
@@ -289,13 +289,13 @@
   #ihero .mqg span{padding:0 14px;white-space:nowrap;font:400 13px/34px 'Montserrat','Jua','Montserrat','Gowun Dodum',sans-serif;letter-spacing:.04em;color:var(--ink)}
   @keyframes mq{to{transform:translateX(-50%)}}
   #crumb{top:calc(16px + env(safe-area-inset-top));font-size:14px;pointer-events:auto;cursor:pointer;padding:4px 6px;margin:-4px -6px;z-index:5}
-  #logo img{height:56px;width:auto;display:block}
+  #logo img{height:38px;width:auto;display:block}
   .ititle img{height:90px;width:auto;display:block;margin:0 auto}
-  #logo{position:fixed;left:0;right:0;top:calc(22px + env(safe-area-inset-top));z-index:21;display:none;justify-content:center;pointer-events:none;font-family:'Butterfly Kids','Bitcount Single',cursive!important;font-weight:400!important;font-size:34px;line-height:40px;color:var(--ink);letter-spacing:.02em}   /* 상단 중앙 로고 */
-  #ubackBtn{top:calc(88px + env(safe-area-inset-top))}   /* 한 달 화면: 왼쪽 위 아이콘 줄 아래로 */
-  #hm{position:fixed;left:24px;top:calc(20px + env(safe-area-inset-top));z-index:22;display:none;flex-direction:column;align-items:flex-start;gap:4px}   /* 오른쪽 위 햄버거 메뉴 */
-  #hm button{position:relative;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
-  #hm svg{width:32px;height:32px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  #logo{position:fixed;left:0;right:0;top:calc(26px + env(safe-area-inset-top));z-index:21;display:none;justify-content:center;pointer-events:none;font-family:'Butterfly Kids','Bitcount Single',cursive!important;font-weight:400!important;font-size:34px;line-height:40px;color:var(--ink);letter-spacing:.02em}   /* 상단 중앙 로고 */
+  #ubackBtn{top:calc(68px + env(safe-area-inset-top))}   /* 한 달 화면: 왼쪽 위 아이콘 줄 아래로 */
+  #hm{position:fixed;left:12px;top:calc(24px + env(safe-area-inset-top));z-index:22;display:none;flex-direction:column;align-items:flex-start;gap:4px}   /* 오른쪽 위 햄버거 메뉴 */
+  #hm button{position:relative;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+  #hm svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
   #hm .l1,#hm .l2,#hm .l3{transform-box:fill-box;transform-origin:center;transition:transform .3s ease,opacity .2s}
   #hm.open .l1{transform:translateY(6px) rotate(45deg)}#hm.open .l2{opacity:0}#hm.open .l3{transform:translateY(-6px) rotate(-45deg)}
   #hmlist{display:none;flex-direction:column;gap:4px}#hm.open #hmlist{display:flex;animation:hmin .25s ease-out both}
@@ -303,11 +303,11 @@
   #hmlist button::before{content:attr(data-l);position:absolute;left:calc(100% + 6px);font-size:11px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
   #hmlist button:hover::before{opacity:1}#hmlist button:hover svg{transform:scale(1.12)}#hmlist svg{transition:transform .25s ease-out}
   #hmcam.on svg{stroke:#e0709a}#hmcam.load{animation:hmpulse 1s ease-in-out infinite}@keyframes hmpulse{50%{opacity:.35}}   /* 카메라 켜짐: 분홍 / 불러오는 중: 깜빡 */
-  #crumb{left:80px;right:auto;top:calc(20px + env(safe-area-inset-top));width:48px;height:48px;padding:0;margin:0;display:grid;place-items:center}   /* 궤도 아이콘 버튼 */
-  #crumb svg{width:32px;height:32px;transition:transform .6s ease-out}#crumb:hover svg{transform:rotate(40deg)}
+  #crumb{left:52px;right:auto;top:calc(24px + env(safe-area-inset-top));width:36px;height:36px;padding:0;margin:0;display:grid;place-items:center}   /* 궤도 아이콘 버튼 */
+  #crumb svg{transition:transform .6s ease-out}#crumb:hover svg{transform:rotate(40deg)}
   #crumb .cb{text-decoration:underline dotted;text-underline-offset:3px}
   #crumb .cb:hover{text-decoration:underline}
-  #universe .back,#monthuni .back{top:calc(22px + env(safe-area-inset-top))}   /* 띠가 없어진 만큼 위로 */
+  #universe .back,#monthuni .back{top:calc(26px + env(safe-area-inset-top))}   /* 띠가 없어진 만큼 위로 */
   body.oninput #stars{display:none}   /* 생년월일 화면: 작은 별·반짝이 없음 */
   #ihero{display:none!important}   /* 생년월일 화면 가로 띠 없앰 */
   #ibg{position:absolute;inset:0;overflow:hidden;pointer-events:none}   /* 입력 화면 배경: 둥실둥실 떠다니는 만다라 */
@@ -315,7 +315,7 @@
   #ibg .ib svg{display:block;width:100%;height:100%;overflow:visible;animation:spin var(--sd,150s) linear infinite}
   .ninfo{text-align:center}.ninfo summary{list-style:none;cursor:pointer;display:inline-block;font-size:12px;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px}.ninfo summary::-webkit-details-marker{display:none}.ninfo summary:hover{text-decoration:underline}.ninfo .note{margin:10px 0 0;text-align:left}   /* 안내문은 접어 둠 */
   @keyframes ibdrift{from{transform:translate(-14px,-18px) rotate(-3deg)}50%{transform:translate(10px,6px) rotate(2deg)}to{transform:translate(16px,20px) rotate(4deg)}}
-  #mhead{top:clamp(72px,calc(12vh - 12px),128px)}   /* 띠가 없어진 만큼 위로 */
+  #mhead{top:clamp(110px,calc(12vh + 24px),164px)}   /* 띠가 없어진 만큼 위로 */
   @font-face{font-family:'SUITE';src:url('fonts/SUITE-Light.otf') format('opentype');font-weight:100 300}@font-face{font-family:'SUITE';src:url('fonts/SUITE-Regular.otf') format('opentype');font-weight:400}@font-face{font-family:'SUITE';src:url('fonts/SUITE-Medium.otf') format('opentype');font-weight:500}@font-face{font-family:'SUITE';src:url('fonts/SUITE-SemiBold.otf') format('opentype');font-weight:600}@font-face{font-family:'SUITE';src:url('fonts/SUITE-Bold.otf') format('opentype');font-weight:700 900}
   @font-face{font-family:'Montserrat';src:url('fonts/Montserrat-VariableFont_wght.ttf') format('truetype');font-weight:100 900;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026}
   #hint{display:none!important}
