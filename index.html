@@ -112,6 +112,7 @@
   .tag{color:var(--ink);background:#fff;border:.8px solid var(--ink);border-radius:99px;padding:1px 9px;font-size:11px;bottom:-24px}
   .tag.mono{font-family:'Montserrat','DM Mono',ui-monospace,monospace;border-width:1.5px;font-size:10px;padding:0 7px;border-color:rgba(74,59,92,.45);color:var(--dim)}
   .tag.mine{background:var(--pink)}
+  .mplanet .tag{background:none;border:0;padding:0}   /* Monthly Orbits: 연도 글자 뒤 알약 배경 없음 */
   .orb .tag.mono{background:none;border:0;border-radius:0;padding:0;bottom:-20px;font-size:11px;color:var(--dim)}   /* 아기 만다라의 날짜: 알약 없이 글자만 */   /* 아기 만다라의 날짜는 평소엔 숨기고, 마우스를 올릴 때만 보임 */
   .maintag{position:absolute;left:0;top:0;z-index:200;pointer-events:none}
   .maintag .tag{position:absolute;left:0;top:0;bottom:auto;transform:translateX(-50%)}   /* Today 이름표: 아기 만다라(z-index 최대 90)보다 항상 위 */
@@ -247,7 +248,7 @@
   #cghost{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:30;pointer-events:none;display:none;filter:drop-shadow(0 4px 8px rgba(120,90,160,.25))}
   #cghost svg{width:100%;height:100%;display:block}
   /* 한 달 정산: 카드 없이 배경화면 같은 9:16 한 장 */
-  .rctip{position:fixed;z-index:60;max-width:300px;padding:10px 14px;background:rgba(255,255,255,.6);border:1.5px solid #4a3b5c;border-radius:0;font:13px/1.65 'Montserrat','SUITE',sans-serif;color:#4a3b5c;pointer-events:none;opacity:0;transition:opacity .15s}.rctip.on{opacity:1}
+  .rctip{position:fixed;z-index:60;max-width:300px;padding:10px 14px;background:rgba(255,255,255,.6);border:0;border-radius:0;font:13px/1.65 'Montserrat','SUITE',sans-serif;color:#4a3b5c;pointer-events:none;opacity:0;transition:opacity .15s}.rctip.on{opacity:1}
   #wrap{position:fixed;inset:0;display:none;z-index:25;background:radial-gradient(100% 90% at 8% 12%,var(--b1) 0,transparent 100%),radial-gradient(100% 90% at 92% 90%,var(--b2) 0,transparent 100%),radial-gradient(75% 70% at 92% 10%,var(--b3) 0,transparent 100%),radial-gradient(75% 70% at 8% 92%,var(--b4) 0,transparent 100%),radial-gradient(60% 55% at 50% 50%,var(--b5) 0,transparent 100%),var(--bgbase);backdrop-filter:blur(8px);overflow:auto;padding:22px 16px}
   #wrap.on{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap}
   .wart{height:min(calc(92vh - 48px),calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;border-radius:0;overflow:hidden;animation:wcIn .8s cubic-bezier(.2,1.1,.4,1) both;flex-shrink:0}
@@ -1251,6 +1252,7 @@ const todaySpec = () => { const [y, m, d] = CUR.split('-').map(Number); return s
 function sheetOn() { return $('csheet').classList.contains('on'); }
 function todayOrb() { return orbs.find(x => kd(x.it) === CUR); }   // 지금 커스텀 중인 날의 만다라
 function customizeCtx() {   // 커스텀을 할 수 있는 화면인지: 어떤 날이든 가운데에 보이는 만다라 ('card' = 상세 카드, 'universe' = 홈/한 달 화면의 가운데 만다라)
+  if (CTX.mode === 'month') return null;   // 먼슬리(월별 보기)에서는 커스텀 버튼 없음
   if ($('focus').classList.contains('on')) return FOCUS_TODAY ? 'card' : null;
   if ($('universe').classList.contains('on') && orbs.some(o => o.main)) return 'universe';
   return null;
@@ -1501,7 +1503,7 @@ const RC = (() => {
     const statsG = stats;
     return `${bgGrad(w.order, W, H)}${stars}<defs>${syms}${grain}</defs>
     <g>${tl}</g>
-    <g class="rctx" opacity="${a0}">${web ? T(W / 2, 150, 'MONTHLY RECAP', 30, 'fw3 rctitle', INK, 'middle', 'letter-spacing="10"') : T(70, 122, 'MONTHLY RECAP', 40, 'fw3 rctitle', INK, 'start', 'letter-spacing="10"')}${statsG}</g>
+    <g class="rctx" opacity="${a0}">${web ? T(W / 2, 106, 'MONTHLY RECAP', 30, 'fw3 rctitle', INK, 'middle', 'letter-spacing="10"') : T(70, 96, 'MONTHLY RECAP', 40, 'fw3 rctitle', INK, 'start', 'letter-spacing="10"')}${statsG}</g>
     ${ex ? T(540, 1828, 'Tiny World', 34, 'fw3', INK, 'middle', 'letter-spacing="10"') : ''}
     <rect width="${W}" height="${H}" filter="url(#rcgr)" opacity=".1" style="mix-blend-mode:multiply;pointer-events:none"/>`;
   };
@@ -1539,11 +1541,15 @@ function wrapPlay() {   // 흩어진 채 잠깐 보였다가 글자 모양으로
   cancelAnimationFrame(wrapRAF); const t0 = performance.now(), tx = document.querySelector('#wrap .rctx');
   (function f(now) { const t = now - t0; RC.tiles.forEach((q, i) => { const g = document.getElementById('rctl' + i); if (g) g.setAttribute('transform', RC.xf(q, t)); }); if (tx) tx.setAttribute('opacity', RC.alpha(t).toFixed(2)); if (t < RC.end) wrapRAF = requestAnimationFrame(f); })(t0);
 }
+let wrapRS = 0;
+addEventListener('resize', () => { if (wrapRS) return; wrapRS = requestAnimationFrame(() => { wrapRS = 0; if (!(WRAP_CUR && $('wrap').classList.contains('on'))) return;   // 창 크기를 바꾸는 동안 매 프레임 그 크기에 맞춰 리캡 그림만 다시 그림 (버튼·애니메이션 그대로, 완성된 모습)
+  const t = document.createElement('div'); t.innerHTML = wrapHTML(monthWrap(WRAP_CUR.y, WRAP_CUR.m)); const ns = t.querySelector('.wart svg'), os = document.querySelector('#wrap .wart svg'); if (!ns || !os) return;
+  os.replaceWith(ns); cancelAnimationFrame(wrapRAF); RC.tiles.forEach((q, i) => { const g = document.getElementById('rctl' + i); if (g) g.setAttribute('transform', RC.xf(q, RC.end)); }); const tx = document.querySelector('#wrap .rctx'); if (tx) tx.setAttribute('opacity', 1); }); });
 function closeWrap() { WRAP_CUR = null; cancelAnimationFrame(wrapRAF); $('wrap').classList.remove('on'); const tp = $('rctip'); if (tp) tp.classList.remove('on'); }
-function openMonthWrap(y, m) {
+function openMonthWrap(y, m, still) {
   WRAP_CUR = { y, m };
   $('wrap').innerHTML = wrapHTML(monthWrap(y, m)); $('wrap').scrollTop = 0; $('wrap').classList.add('on');
-  wrapPlay();
+  if (still) { cancelAnimationFrame(wrapRAF); RC.tiles.forEach((q, i) => { const g = document.getElementById('rctl' + i); if (g) g.setAttribute('transform', RC.xf(q, RC.end)); }); const tx = document.querySelector('#wrap .rctx'); if (tx) tx.setAttribute('opacity', 1); } else wrapPlay();
   const tip = $('rctip') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'rctip', className: 'rctip' })), wr = $('wrap');   // 통계에 마우스를 올리면 설명 팝업
   wr.onmousemove = e => { const g = e.target.closest && e.target.closest('.stat,.rch'); if (!g) { tip.classList.remove('on'); return; } tip.classList.toggle('mini', g.classList.contains('rch')); if (g.classList.contains('rch')) { const tg = g.parentNode; if (tg.parentNode.lastElementChild !== tg) tg.parentNode.appendChild(tg); } const tx = g.closest('.rctx'); if (tx && +tx.getAttribute('opacity') < .5) { tip.classList.remove('on'); return; } tip.textContent = g.dataset.tip; tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 12, e.clientX + 16)) + 'px'; tip.style.top = (e.clientY + 18) + 'px'; tip.classList.add('on'); };
   wr.onmouseleave = () => tip.classList.remove('on');
