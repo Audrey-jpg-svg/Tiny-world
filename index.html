@@ -212,6 +212,15 @@
   .cmore{align-self:center;background:none;border:0;font-size:11px;color:var(--dim);text-decoration:underline;padding:0}
   #cam{position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top));z-index:22;display:none;padding:7px 14px;font-size:12px;border-radius:99px;cursor:pointer}
   #cam{display:none!important}   /* 글자 버튼은 햄버거 메뉴의 카메라 아이콘으로 대체 */
+  #palmb{position:fixed;left:50%;top:0;z-index:22;transition:transform .3s linear;width:44px;height:44px;margin-left:-22px;display:none;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}   /* 카메라 켜기: 만다라 아래 손바닥 아이콘 (위치는 updatePalm 이 잡음) */
+  #palmb .pi{display:grid;place-items:center;animation:palmbob 2.4s ease-in-out infinite}
+  #palmb svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s ease-out}
+  #palmb::before{content:attr(data-l);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+  #palmb:hover::before{opacity:1}#palmb:hover svg{transform:scale(1.12)}
+  #palmb.used .pi{animation:none}   /* 한 번 눌러 본 뒤에는 떠다니지 않음 */
+  #palmb.on{color:#e0709a}#palmb.on svg{animation:palmwave 1.6s ease-in-out infinite;transform-origin:50% 90%}#palmb.on::before{content:"Camera on";color:#e0709a;opacity:1}
+  #palmb.load svg{animation:hmpulse 1s ease-in-out infinite}
+  @keyframes palmbob{50%{transform:translateY(-4px)}}@keyframes palmwave{25%{transform:rotate(10deg)}75%{transform:rotate(-10deg)}}
   #cam.on{background:none}   /* 카메라가 켜져 있을 때(Camera off 표시)도 배경색 없이 글자만 */
   #sand{position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}
   #camsil{position:fixed;inset:0;width:100%;height:100%;z-index:38;pointer-events:none}
@@ -333,7 +342,7 @@
   @keyframes hmin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   #hmlist button::before{content:attr(data-l);position:absolute;left:calc(100% + 6px);font-size:11px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
   #hmlist button:hover::before{opacity:1}#hmlist button:hover svg{transform:scale(1.12)}#hmlist svg{transition:transform .25s ease-out}
-  #hmcam.on svg{stroke:#e0709a}#hmcam.load{animation:hmpulse 1s ease-in-out infinite}@keyframes hmpulse{50%{opacity:.35}}   /* 카메라 켜짐: 분홍 / 불러오는 중: 깜빡 */
+  @keyframes hmpulse{50%{opacity:.35}}   /* 카메라 켜짐: 분홍 / 불러오는 중: 깜빡 */
   #crumb{left:52px;right:auto;top:calc(12px + env(safe-area-inset-top));width:36px;height:36px;padding:0;margin:0;display:grid;place-items:center}   /* 궤도 아이콘 버튼 */
   #crumb svg{transition:transform .6s ease-out}#crumb:hover svg{transform:rotate(40deg)}
   #crumb .cb{text-decoration:underline dotted;text-underline-offset:3px}
@@ -374,6 +383,7 @@
   <button class="back" id="ubackBtn" style="display:none">← Monthly Orbits</button>
   <div id="crumb" title="Monthly Orbits"></div>
   <div id="hero"><div class="mq"><div class="mqg"><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span></div><div class="mqg" aria-hidden="true"><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span><span>Tiny things forming a little world.</span></div></div></div>
+  <button id="palmb" data-l="Play with camera" aria-label="Play with camera"><span class="pi"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M7.5 13.5V6.5a1.25 1.25 0 0 1 2.5 0V11M10 11V4.5a1.25 1.25 0 0 1 2.5 0V11M12.5 11V5.5a1.25 1.25 0 0 1 2.5 0V11M15 11V8a1.25 1.25 0 0 1 2.5 0v6.5c0 3.2-2 5.5-5 5.5h-1.2c-1.8 0-3-.8-4-2.3l-2.7-4a1.2 1.2 0 0 1 2-1.3l1.4 1.9"/></svg></span></button>
   <div id="hint">Swipe sideways to spin. Click tiny-world at the top-left for past months.</div>
   <button id="cta">Unfold today's mandala</button>
 </section>
@@ -447,7 +457,7 @@
 <div id="cghost"></div>
 <div id="polar"><div class="pframe" id="pframe"><div class="pphoto" id="pphoto"><video id="polarv" playsinline muted></video><img id="polari" alt=""><i id="polarfl"></i></div><img class="pfimg" id="pfimg" alt=""><div class="pcap"><b id="pcT"></b><span id="pcD"></span></div><div id="pstk"></div></div><div class="ptray" id="ptray"></div><div class="row"><button class="btn main" id="pshot">Shoot</button><button class="btn" id="pretake">Retake</button><button class="btn" id="psave">Save</button><button class="btn" id="pclose">Close</button></div></div><button class="btn" id="cam">Camera</button><canvas id="sand"></canvas><canvas id="camsil"></canvas><canvas id="camhand"></canvas><video id="camv" playsinline muted></video><div id="ctip"></div><div id="csheet"><div class="cgrab" id="cgrab"></div><div class="chead"><div><button class="btn sm" id="cdreset">Reset</button><button class="btn sm main" id="cdone">Done</button></div></div><div class="crow"><div class="ctiles" id="ctiles"></div><i class="cdiv"></i><div class="cshapes" id="cshapes" aria-label="Shape"></div></div><button class="cmore" id="cmore">다른 동물 보기 ▾</button><div class="ctiles" id="ctiles2"></div></div>
 <div id="logo"><img src="title.svg?v=3" alt="Tiny World"></div>
-<div id="hm"><button id="hmb" aria-label="Menu" aria-expanded="false" title="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg></button><div id="hmlist"><button id="hmcam" data-l="Camera" aria-label="Camera"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3.5 8.5a1.5 1.5 0 0 1 1.5-1.5h2.2l1.3-2h7l1.3 2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="hmbirth" data-l="Birth date" aria-label="Re-enter birth date"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg></button><button id="hmabout" data-l="About Tiny World" aria-label="About Tiny World"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></button></div></div>
+<div id="hm"><button id="hmb" aria-label="Menu" aria-expanded="false" title="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg></button><div id="hmlist"><button id="hmbirth" data-l="Birth date" aria-label="Re-enter birth date"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg></button><button id="hmabout" data-l="About Tiny World" aria-label="About Tiny World"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></button></div></div>
 <button id="restore">Back to today</button>
 <div id="toast"></div>
 
@@ -1816,7 +1826,7 @@ function camLoop() {
     if (v.readyState >= 2 && v.currentTime !== CAM.lastT) {
       CAM.lastT = v.currentTime; const r = CAM.lm.detectForVideo(v, performance.now()), hl = r.landmarks || [];
       if (CAM.face && (CAM.fT ^= 1)) { const fr = CAM.face.detectForVideo(v, performance.now()), bs = fr.faceBlendshapes && fr.faceBlendshapes[0], fl = fr.faceLandmarks && fr.faceLandmarks[0]; CAM.fw = fl ? hd(fl[234], fl[454]) : null;   // 얼굴 가로 폭(영상 대비): 카메라에 가까울수록 커짐
-       CAM.pucker = bs ? ((bs.categories.find(c => c.categoryName === 'mouthPucker') || { score: 0 }).score) : null; }   // 얼굴이 안 보이면 null (0 으로 치면 기준선이 0 으로 잡혀 바로 반응해 버림)
+       CAM.pucker = bs ? Math.max(...['mouthPucker', 'mouthFunnel', 'cheekPuff'].map(n => ((bs.categories.find(c => c.categoryName === n) || { score: 0 }).score))) : null; }   // 얼굴이 안 보이면 null (0 으로 치면 기준선이 0 으로 잡혀 바로 반응해 버림)
       if (CAM.seg && (CAM.segT ^= 1)) camSil(v, hl[0]); camHand(hl); camBlow();
     }
   } catch (e) { console.error(e); if (!CAM.err) { CAM.err = 1; toast('카메라 처리 오류: ' + (e && e.message || e)); } }
@@ -1937,7 +1947,7 @@ function sandBurst(o, tx, ty, dur, done, fail, reach = SAND_REACH, mode = 'disso
   };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${S}" height="${S}">${svg.innerHTML}</svg>`);
 }
-const BLOW_LIP_UP = .08, BLOW_NEAR = 1.15, BLOW_NEAR_STRONG = 1.35, BLOW_HOLD = 300, BLOW_REACH = 2;   // 평소보다 더 오므린 양 / 평소보다 얼굴이 이만큼 커져야(가까워져야) 함(배) / 이만큼 아주 가까워지면 입술 모양은 안 봄(배) / 유지할 시간(ms) / 손바닥 때보다 날아가는 거리 배수
+const BLOW_LIP_UP = .12, BLOW_NEAR = 1.15, BLOW_NEAR_STRONG = 1.35, BLOW_HOLD = 250, BLOW_REACH = 2;   // 평소보다 더 오므린 양 / 평소보다 얼굴이 이만큼 커져야(가까워져야) 함(배) / 이만큼 아주 가까워지면 입술 모양은 안 봄(배) / 유지할 시간(ms) / 손바닥 때보다 날아가는 거리 배수
 function camBlow() {   // 입술을 오므린 채 카메라 쪽으로 얼굴을 가까이 가져가면(후~ 불듯이) 모래가 옆으로 멀리 날아감. 손바닥이나 다른 효과 진행 중이면 반응하지 않음
   const o = orbs.find(x => x.main), ok = !!o && camOK() && !sheetOn(), now = performance.now();
   if (CAM.pucker == null || CAM.fw == null) {   // 얼굴이 너무 가까워 잠깐 안 잡혀도 기준선을 지우지 않음 (약 1.5초 이상 안 보일 때만 다시 잡음)
@@ -1952,10 +1962,10 @@ function camBlow() {   // 입술을 오므린 채 카메라 쪽으로 얼굴을 
   const near = CAM.nearOn;
   if (CAM.fBase == null || CAM.fw < CAM.fBase) CAM.fBase = CAM.fw; else if (!near) CAM.fBase += (CAM.fw - CAM.fBase) * .01;   // 평소 거리(기준선): 멀어지면(얼굴이 작아지면) 바로 따라 내려가고, 가까워지면 아주 천천히만 올라감 (그래야 한 번 기울인 뒤 다시 물러났을 때 두 번째 입김도 인식됨)
   if (near) { if (!CAM.nearT) CAM.nearT = now; else if (now - CAM.nearT > 2500 && !CAM.puckT) { CAM.fBase = CAM.fw; CAM.nearOn = false; CAM.nearT = 0; return; } } else CAM.nearT = 0;   // 2.5초 넘게 가까운 자세로 있으면 그게 새 평소 거리
-  const lips = CAM.pucker - CAM.pBase >= BLOW_LIP_UP || ratio >= BLOW_NEAR_STRONG;   // 입술이 평소보다 조금 더 오므려졌거나, 아주 가까이 온 경우
+  const lipD = CAM.pucker - CAM.pBase, lips = lipD >= BLOW_LIP_UP || (near && lipD >= BLOW_LIP_UP * .4) || ratio >= BLOW_NEAR_STRONG;   // 입술만 확실히 오므려도 / 조금 가까워지면서 살짝 오므려도 / 아주 가까워져도 인식   // 입술이 평소보다 조금 더 오므려졌거나, 아주 가까이 온 경우
   const calm = ratio < 1.05 && CAM.pucker - CAM.pBase < BLOW_LIP_UP * .5;   // 뒤로 물러나 입술도 풀린 상태
   if (calm) { if (!CAM.relT) CAM.relT = now; if (now - CAM.relT > 700) CAM.blowRel = false; } else CAM.relT = 0;   // 효과 뒤에는 이 상태로 0.7초 있어야 다시 반응 가능
-  if (!ok || CAM.pN < 45 || CAM.busy || CAM.hold || CAM.blowRel || !lips || !near) { CAM.puckT = 0; return; }   // 입술 모양 + 얼굴이 가까워짐, 두 가지가 동시에 있어야 함
+  if (!ok || CAM.pN < 45 || CAM.busy || CAM.hold || CAM.blowRel || !lips) { CAM.puckT = 0; return; }   // 입술 모양 + 얼굴이 가까워짐, 두 가지가 동시에 있어야 함
   if (!CAM.puckT) CAM.puckT = now;
   if (now - CAM.puckT >= BLOW_HOLD) { CAM.puckT = 0; CAM.blowRel = true; const r = o.el.getBoundingClientRect(); absorb(o, r.left + r.width / 2, r.top + r.height / 2, SAND_REACH * BLOW_REACH, 'blow', CAM_ABSORB_BLOW); }
 }
@@ -1979,7 +1989,15 @@ function absorb(o, tx, ty, reach = SAND_REACH, mode = 'dissolve', dur = CAM_ABSO
 $('cam').addEventListener('click', () => CAM.on ? camStop() : camStart());
 const hmClose = () => { $('hm').classList.remove('open'); $('hmb').setAttribute('aria-expanded', 'false'); };
 $('hmb').addEventListener('click', e => { e.stopPropagation(); const o = $('hm').classList.toggle('open'); $('hmb').setAttribute('aria-expanded', o); });
-$('hmcam').addEventListener('click', () => { hmClose(); CAM.on ? camStop() : camStart(); });
+try { if (localStorage.getItem('tiny-world-palm-used')) $('palmb').classList.add('used'); } catch (e) {}
+$('palmb').addEventListener('click', () => { $('palmb').classList.add('used'); try { localStorage.setItem('tiny-world-palm-used', '1'); } catch (e) {} CAM.on ? camStop() : camStart(); });
+function updatePalm() {   // 가운데 만다라 바로 아래(화면 아래쪽 Customize 자리는 피해서)에 두고, 카메라를 쓸 수 있는 화면에서만 보임
+  const b = $('palmb'), o = typeof orbs !== 'undefined' && orbs.find(x => x.main), show = camOK() && !sheetOn() && !!o;
+  b.style.display = show ? 'grid' : 'none'; if (!show) return;
+  const r = o.el.getBoundingClientRect(), y = Math.min(r.bottom + 52, innerHeight - BOTTOM_KEEP - 70);
+  b.style.transform = `translate(${Math.round(r.left + r.width / 2 - innerWidth / 2)}px,${Math.round(y)}px)`;
+  b.classList.toggle('on', !!CAM.on); b.classList.toggle('load', !!CAM.loading);
+}
 $('hmbirth').addEventListener('click', () => { hmClose(); enterInput(); });
 let LOGIN_FROM = 'universe';
 const openLogin = () => { const on = document.querySelector('.view.on'); LOGIN_FROM = on && on.id !== 'loginpg' ? on.id : 'universe'; show('loginpg'); $('loginpg').scrollTop = 0; $('lgmsg').textContent = ''; try { $('lgmail').value = localStorage.getItem('tiny-world-email') || ''; } catch (_) {} };
@@ -2010,7 +2028,7 @@ const SYNC_URL = '';   // 이메일로 만다라 데이터를 저장/불러올 �
 const mandalaBackup = email => ({ email, savedAt: new Date().toISOString(), profile: store.profile, days: DAYS, log: (() => { try { return JSON.parse(localStorage.getItem('tiny-world-log') || 'null'); } catch (_) { return null; } })() });
 document.addEventListener('click', e => { if (!e.target.closest('#hm')) hmClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hmClose(); });
-setInterval(() => { const v = $('universe').classList.contains('on') || $('monthuni').classList.contains('on'); const u = $('universe').classList.contains('on'); $('hm').style.display = u ? 'flex' : 'none'; $('logo').style.display = v ? 'flex' : 'none'; $('loginb').style.display = v ? 'grid' : 'none'; $('hmcam').style.display = camOK() ? 'grid' : 'none'; $('hmcam').classList.toggle('on', !!CAM.on); $('hmcam').classList.toggle('load', !!CAM.loading); if (!u) hmClose(); }, 300);   // 메뉴는 우주(홈·한 달) 화면에서만, 로고는 우주·Monthly Orbits 화면에서, 카메라 아이콘은 쓸 수 있을 때만
+setInterval(() => { const v = $('universe').classList.contains('on') || $('monthuni').classList.contains('on'); const u = $('universe').classList.contains('on'); $('hm').style.display = u ? 'flex' : 'none'; $('logo').style.display = v ? 'flex' : 'none'; $('loginb').style.display = v ? 'grid' : 'none'; if (!u) hmClose(); updatePalm(); }, 300);   // 메뉴는 우주(홈·한 달) 화면에서만, 로고는 우주·Monthly Orbits 화면에서, 카메라 아이콘은 쓸 수 있을 때만
 setInterval(() => { const u = camOK(); $('cam').style.display = u ? 'block' : 'none';  }, 300);
 // ---------- 새로고침하면 있던 화면 그대로: 지금 화면(홈 / 한 달 / 지난 달 목록 / 월 정산 / 생년월일 입력)을 탭의 sessionStorage 에 적어 두고, 다시 열 때 그 화면으로 ----------
 const NAVKEY = 'tiny-world-nav';
