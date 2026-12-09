@@ -218,7 +218,7 @@
   #palmb::before{content:attr(data-l);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
   #palmb:hover::before{opacity:1}#palmb:hover svg{transform:scale(1.12)}
   #palmb.used .pi{animation:none}   /* 한 번 눌러 본 뒤에는 떠다니지 않음 */
-  #palmb.on{color:#e0709a}#palmb.on svg{animation:palmwave 1.6s ease-in-out infinite;transform-origin:50% 90%}#palmb.on::before{content:"Camera on";color:#e0709a;opacity:1}
+  #palmb.on{color:#e0709a}#palmb.on svg{animation:palmwave 1.6s ease-in-out infinite;transform-origin:50% 90%}#palmb.on::before{content:"Open your palm";color:#e0709a;opacity:1}
   #palmb.load svg{animation:hmpulse 1s ease-in-out infinite}
   @keyframes palmbob{50%{transform:translateY(-4px)}}@keyframes palmwave{25%{transform:rotate(10deg)}75%{transform:rotate(-10deg)}}
   #cam.on{background:none}   /* 카메라가 켜져 있을 때(Camera off 표시)도 배경색 없이 글자만 */
@@ -2052,5 +2052,6 @@ function restoreNav() {
 setInterval(saveNav, 400); addEventListener('beforeunload', saveNav);
 if (store.profile) restoreNav(); else enterInput();
 </script>
+<script>if (/[?&]demo\b/.test(location.search)) document.write('<script src="tiny-world-demo.js"><\/script>');</script>
 </body>
 </html>
