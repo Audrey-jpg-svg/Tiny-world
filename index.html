@@ -354,6 +354,8 @@
   #ibg .ib{position:absolute;opacity:.6;animation:ibdrift var(--fd,14s) ease-in-out var(--dl,0s) infinite alternate}
   #ibg .ib svg{display:block;width:100%;height:100%;overflow:visible;animation:spin var(--sd,150s) linear infinite}
   .ninfo{text-align:center}.ninfo summary{list-style:none;cursor:pointer;display:inline-block;font-size:12px;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px}.ninfo summary::-webkit-details-marker{display:none}.ninfo summary:hover{text-decoration:underline}.ninfo .note{margin:10px 0 0;text-align:left}   /* 안내문은 접어 둠 */
+  #ninfo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom));z-index:3;width:min(320px,86vw)}   /* About your info: 화면 맨 아래 */
+  #ninfo .note{position:absolute;left:0;right:0;bottom:calc(100% + 8px);margin:0;padding:12px 14px;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   @keyframes ibdrift{from{transform:translate(-14px,-18px) rotate(-3deg)}50%{transform:translate(10px,6px) rotate(2deg)}to{transform:translate(16px,20px) rotate(4deg)}}
   #mhead{top:clamp(110px,calc(12vh + 24px),164px)}   /* 띠가 없어진 만큼 위로 */
   @font-face{font-family:'SUITE';src:url('fonts/SUITE-Light.otf') format('opentype');font-weight:100 300}@font-face{font-family:'SUITE';src:url('fonts/SUITE-Regular.otf') format('opentype');font-weight:400}@font-face{font-family:'SUITE';src:url('fonts/SUITE-Medium.otf') format('opentype');font-weight:500}@font-face{font-family:'SUITE';src:url('fonts/SUITE-SemiBold.otf') format('opentype');font-weight:600}@font-face{font-family:'SUITE';src:url('fonts/SUITE-Bold.otf') format('opentype');font-weight:700 900}
@@ -432,10 +434,10 @@
   <div class="center"><h1 class="ititle"><img src="title.svg?v=3" alt="Tiny World"></h1><form class="card" id="form" novalidate>
     <label>Birth date<input type="date" id="birth" min="1900-01-01"></label>
     <label>Birth time<span class="tfield" id="tfield"><input type="time" id="btime"><span class="tchk"><input type="checkbox" id="unknown"><span>Time unknown</span></span></span></label>
-    <details class="ninfo"><summary>About your info</summary><p class="note">Solar calendar only. Your info stays on this device, and results are purely symbolic. A different mandala is made each day, and past days stay as small planets.</p></details>
     <p class="err" id="err"></p>
     <button class="btn main" type="submit">Open my universe</button>
   </form></div>
+<details class="ninfo" id="ninfo"><summary>About your info</summary><p class="note">Solar calendar only. Your info stays on this device, and results are purely symbolic. A different mandala is made each day, and past days stay as small planets.</p></details>
 </section>
 
 <!-- 3. 생성 -->
