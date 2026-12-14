@@ -214,12 +214,13 @@
   #cam{display:none!important}   /* 글자 버튼은 햄버거 메뉴의 카메라 아이콘으로 대체 */
   #palmb{position:fixed;left:50%;top:0;z-index:22;transition:transform .3s linear;width:44px;height:44px;margin-left:-22px;display:none;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}   /* 카메라 켜기: 만다라 아래 손바닥 아이콘 (위치는 updatePalm 이 잡음) */
   #palmb .pi{display:grid;place-items:center;animation:palmbob 2.4s ease-in-out infinite}
-  #palmb svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s ease-out}
+  #palmb svg{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s ease-out}
   #palmb::before{content:attr(data-l);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
   #palmb:hover::before{opacity:1}#palmb:hover svg{transform:scale(1.12)}
   #palmb.used .pi{animation:none}   /* 한 번 눌러 본 뒤에는 떠다니지 않음 */
   #palmb.on{color:#e0709a}#palmb.on svg{animation:palmwave 1.6s ease-in-out infinite;transform-origin:50% 90%}#palmb.on::before{content:"Open your palm";color:#e0709a;opacity:1}
   #palmb.load svg{animation:hmpulse 1s ease-in-out infinite}
+  #palmb.fadein{animation:palmfade .4s ease-out both}@keyframes palmfade{from{opacity:0}to{opacity:1}}   /* 처음 나타날 때: 위에서 떨어지지 않고 그 자리에서 짧게 페이드 인 */
   @keyframes palmbob{50%{transform:translateY(-4px)}}@keyframes palmwave{25%{transform:rotate(10deg)}75%{transform:rotate(-10deg)}}
   #cam.on{background:none}   /* 카메라가 켜져 있을 때(Camera off 표시)도 배경색 없이 글자만 */
   #sand{position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}
@@ -1995,9 +1996,12 @@ try { if (localStorage.getItem('tiny-world-palm-used')) $('palmb').classList.add
 $('palmb').addEventListener('click', () => { $('palmb').classList.add('used'); try { localStorage.setItem('tiny-world-palm-used', '1'); } catch (e) {} CAM.on ? camStop() : camStart(); });
 function updatePalm() {   // 가운데 만다라 바로 아래(화면 아래쪽 Customize 자리는 피해서)에 두고, 카메라를 쓸 수 있는 화면에서만 보임
   const b = $('palmb'), o = typeof orbs !== 'undefined' && orbs.find(x => x.main), show = camOK() && !sheetOn() && !!o;
-  b.style.display = show ? 'grid' : 'none'; if (!show) return;
+  const wasHidden = getComputedStyle(b).display === 'none';
+  b.style.display = show ? 'grid' : 'none'; if (!show) { b.classList.remove('fadein'); return; }
   const r = o.el.getBoundingClientRect(), y = Math.min(r.bottom + 52, innerHeight - BOTTOM_KEEP - 70);
+  if (wasHidden) b.style.transition = 'none';   // 처음 자리 잡을 때는 이동 애니메이션 없이 바로 그 위치에
   b.style.transform = `translate(${Math.round(r.left + r.width / 2 - innerWidth / 2)}px,${Math.round(y)}px)`;
+  if (wasHidden) { void b.offsetWidth; b.style.transition = ''; b.classList.remove('fadein'); void b.offsetWidth; b.classList.add('fadein'); }
   b.classList.toggle('on', !!CAM.on); b.classList.toggle('load', !!CAM.loading);
 }
 $('hmbirth').addEventListener('click', () => { hmClose(); enterInput(); });
