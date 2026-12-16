@@ -98,7 +98,7 @@
   #deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
   @keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
   .spin{filter:drop-shadow(0 6px 8px rgba(120,90,160,.2))}
-  .spin:hover{filter:drop-shadow(0 8px 14px rgba(255,127,147,.45))}
+  .spin:hover{filter:drop-shadow(0 8px 14px rgba(157,128,232,.5))}   /* 호버 그림자: 빨강 대신 보라 */
   .orb.mine .spin,.orb.mine .spin:hover{filter:none}   /* 가운데 만다라는 뒤 그림자 없음 (예전엔 초록 그림자가 분홍 가장자리 뒤로 비쳤음) */
   .orb.mine.hl .spin{animation:spin var(--sd,120s) linear infinite}
   @keyframes pulse{0%,100%{filter:drop-shadow(0 6px 10px rgba(63,201,164,.4))}50%{filter:drop-shadow(0 0 30px rgba(255,127,147,.95))}}
@@ -182,6 +182,8 @@
   .cgrab{width:38px;height:3px;border-radius:99px;background:rgba(74,59,92,.3);margin:0 auto;cursor:grab}
   .chead{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px}   /* 버튼과 그래픽 줄 사이를 벌려 버튼이 더 위로 */
   .chead>div{display:flex;gap:8px;align-items:center}
+  .cib{width:36px;height:36px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);touch-action:manipulation;-webkit-tap-highlight-color:transparent}   /* 커스텀 시트 버튼: 글자 대신 가는 선 아이콘 */
+  .cib svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.cib:hover svg{transform:scale(1.12)}.cib:active svg{transform:scale(.94)}
   .ctiles{display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;padding:0 2px;scrollbar-width:none}
   .ctiles>:first-child,.cshapes>:first-child{margin-left:auto}   /* 자리가 넉넉하면 가운데, 모자라면 왼쪽부터 (justify-content:center 는 넘칠 때 왼쪽이 잘려 못 보임) */
   .ctiles>:last-child,.cshapes>:last-child{margin-right:auto}
@@ -195,7 +197,7 @@
   .cshapes::-webkit-scrollbar{display:none}
   .cshapes.grab{cursor:grabbing}
   .cshape{flex:0 0 auto;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:16px;font-size:11px;color:var(--ink);transition:background .2s}
-  .cshape svg{width:54px;height:54px;display:block;pointer-events:none}
+  .cshape svg{width:60px;height:60px;display:block;pointer-events:none}   /* 엘리먼트 타일(.ctile svg 60px)과 같은 크기 */
   .cshape.on svg path{stroke:var(--ink);stroke-width:.4;stroke-linejoin:round}   /* 선택된 형태: 분홍 바탕 대신 윤곽을 따라 얇은 선 */
   #ctiles2{display:none}
   #csheet.more #ctiles2{display:flex}
@@ -203,6 +205,7 @@
   .ctile.drag{opacity:.35}
   .ctile svg{width:60px;height:60px;display:block;pointer-events:none;transition:transform .18s}
   .ctile:hover svg{transform:scale(1.12)}
+  .ctile[data-a] svg,.cshape svg,.ptile[data-k="a"] svg{scale:var(--tf,1)}   /* 동물·윤곽 아이콘은 오행 모듈 크기에 맞춰 줄임 (JS 가 --tf 를 계산) */
   .ctile[data-e] svg{width:60px}
   .ctile span{font-size:11px;color:var(--ink)}
   .ctile em{font-style:normal;font-size:10px;background:var(--pink);border-radius:99px;padding:0 7px;color:var(--ink)}
@@ -287,7 +290,7 @@
   #monthuni .back{z-index:5}
   #mhead{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));text-align:center;pointer-events:none;display:flex;flex-direction:column;gap:10px;align-items:center}
   #mhead b{font:400 clamp(15px,1.8vw,20px)/1.1 'Bitcount Single','SUITE',sans-serif}   /* 로고(높이 46px)보다 작게 */
-  #mhead span{position:fixed;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--dim)}   /* 설명은 화면 맨 아래 중앙 */
+  #mhead span{position:fixed;left:12px;right:12px;bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:13px;white-space:nowrap;color:var(--dim)}   /* 설명은 화면 맨 아래 중앙, 한 줄로, 양옆 여백은 상단 바(아이콘 12px)와 같게 */
   #mfield{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab}
   #mtrack{position:absolute;left:0;top:0;height:100%;will-change:transform}
   .mlines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
@@ -305,6 +308,8 @@
   @keyframes mq{to{transform:translateX(-50%)}}
   #crumb{top:calc(16px + env(safe-area-inset-top));font-size:14px;pointer-events:auto;cursor:pointer;padding:4px 6px;margin:-4px -6px;z-index:5}
   #logo img{height:38px;width:auto;display:block}
+  #logo img,.abtitle,.ititle img{cursor:pointer}#logo img{pointer-events:auto}   /* 어느 화면이든 상단 로고를 누르면 만다라가 펼쳐진 홈으로 (#logo 자체는 가로로 넓어서 터치를 막지 않게 그림만 눌림) */
+  .ititle img{height:90px;width:auto;display:block;margin:0 auto}
   .ititle img{height:90px;width:auto;display:block;margin:0 auto}
   #logo{position:fixed;left:0;right:0;top:calc(26px + env(safe-area-inset-top));z-index:21;display:none;justify-content:center;pointer-events:none;font-family:'Butterfly Kids','Bitcount Single',cursive!important;font-weight:400!important;font-size:34px;line-height:40px;color:var(--ink);letter-spacing:.02em}   /* 상단 중앙 로고 */
   #ubackBtn{top:calc(68px + env(safe-area-inset-top))}   /* 한 달 화면: 왼쪽 위 아이콘 줄 아래로 */
@@ -384,6 +389,7 @@
     .kw{font-size:20px;margin:4px 0 16px}   /* 일일운세 제목 */
     .desc{font-size:14px;line-height:1.7;margin-bottom:18px}
     .badge{font-size:13px}
+    #universe .back,#monthuni .back{top:calc(30px + env(safe-area-inset-top));transform:translateY(-50%)}   /* Back 도 옆 아이콘(중심 30px)과 같은 가로선에 세로 중심 맞춤 */
     #logo{top:calc(15px + env(safe-area-inset-top));line-height:0}#logo img{height:30px}   /* 상단 로고: 작게, 양옆 아이콘(위 12px, 높이 36px)과 세로 중심 맞춤 (중심 30px) */
     #chandle{font-size:11px}   /* 하단 Customize: 아기 만다라 날짜 글자(11px)와 같은 크기 */
     /* 커스텀 시트: 그래픽, 형태 모두 작게 해서 한 줄에 다 보이게 */
@@ -391,7 +397,7 @@
     .ctiles,.cshapes{gap:2px}
     .ico{height:40px}
     .ctile{width:52px;padding:2px}.ctile svg,.ctile[data-e] svg{width:38px;height:38px}
-    .cshape{width:52px;padding:2px}.cshape svg{width:36px;height:36px}
+    .cshape{width:52px;padding:2px}.cshape svg{width:38px;height:38px}
     .cdiv{margin:0 18%}
   }
 </style>
@@ -482,7 +488,7 @@
 <button id="chandle" aria-label="Customize today's mandala"><i></i>Customize</button>
 <div id="cghost"></div>
 <div id="palmhint" aria-live="polite">Open your palm</div>
-<div id="polar"><div class="pframe" id="pframe"><div class="pphoto" id="pphoto"><video id="polarv" playsinline muted></video><img id="polari" alt=""><i id="polarfl"></i></div><img class="pfimg" id="pfimg" alt=""><div class="pcap"><b id="pcT"></b><span id="pcD"></span></div><div id="pstk"></div></div><div class="ptray" id="ptray"></div><div class="row"><button class="btn main" id="pshot">Shoot</button><button class="btn" id="pretake">Retake</button><button class="btn" id="psave">Save</button><button class="btn" id="pclose">Close</button></div></div><button class="btn" id="cam">Camera</button><canvas id="sand"></canvas><canvas id="camsil"></canvas><canvas id="camhand"></canvas><video id="camv" playsinline muted></video><div id="ctip"></div><div id="csheet"><div class="cgrab" id="cgrab"></div><div class="chead"><div><button class="btn sm" id="cdreset">Reset</button><button class="btn sm main" id="cdone">Done</button></div></div><div class="crow"><div class="ctiles" id="ctiles"></div><i class="cdiv"></i><div class="cshapes" id="cshapes" aria-label="Shape"></div></div><button class="cmore" id="cmore">다른 동물 보기 ▾</button><div class="ctiles" id="ctiles2"></div></div>
+<div id="polar"><div class="pframe" id="pframe"><div class="pphoto" id="pphoto"><video id="polarv" playsinline muted></video><img id="polari" alt=""><i id="polarfl"></i></div><img class="pfimg" id="pfimg" alt=""><div class="pcap"><b id="pcT"></b><span id="pcD"></span></div><div id="pstk"></div></div><div class="ptray" id="ptray"></div><div class="row"><button class="btn main" id="pshot">Shoot</button><button class="btn" id="pretake">Retake</button><button class="btn" id="psave">Save</button><button class="btn" id="pclose">Close</button></div></div><button class="btn" id="cam">Camera</button><canvas id="sand"></canvas><canvas id="camsil"></canvas><canvas id="camhand"></canvas><video id="camv" playsinline muted></video><div id="ctip"></div><div id="csheet"><div class="cgrab" id="cgrab"></div><div class="chead"><div><button class="cib" id="ccolor" aria-label="Color" title="Color"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/></svg></button><button class="cib" id="cdreset" aria-label="Reset" title="Reset"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button class="cib" id="cdone" aria-label="Done" title="Done"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div><div class="crow"><div class="ctiles" id="ctiles"></div><i class="cdiv"></i><div class="cshapes" id="cshapes" aria-label="Shape"></div></div><button class="cmore" id="cmore">다른 동물 보기 ▾</button><div class="ctiles" id="ctiles2"></div></div>
 <div id="logo"><img src="title.svg?v=3" alt="Tiny World"></div>
 <div id="hm"><button id="hmb" aria-label="Menu" aria-expanded="false" title="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg></button><div id="hmlist"><button id="hmbirth" data-l="Birth date" aria-label="Re-enter birth date"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg></button><button id="hmabout" data-l="About Tiny World" aria-label="About Tiny World"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></button></div></div>
 <button id="restore">Back to today</button>
@@ -1007,16 +1013,34 @@ function unfoldMain() { // 오늘의 만다라가 안쪽에서 바깥으로 펼�
 }
 const BOTTOM_KEEP = 104;   // 화면 맨 아래에서 이만큼(px)은 작은 만다라가 들어가지 않음 (Customize 자리)
 function placeOrbs() { // 지난 날 행성은 오늘의 만다라를 둘러싼 타원 궤도를 돌며, 앞쪽(아래)은 크고 선명 / 뒤쪽(위)은 작고 흐리게
-  const W = innerWidth, H = innerHeight, cx = W / 2, cy0 = H / 2 + (W < 640 ? -44 : -36), cy = cy0 + ((H - $('csheet').offsetHeight) / 2 - cy0) * sheetT, Rx = W * (W < 640 ? .44 : .4), Ry = H * .3, t = performance.now() / 1000;
+  const W = innerWidth, H = innerHeight, cx = W / 2, cy0 = H / 2 + (W < 640 ? -44 : -36), cy = cy0 + ((H - $('csheet').offsetHeight) / 2 - cy0) * sheetT, Rx = W * (W < 640 ? .44 : .4), Ry = H * (W < 640 ? .36 : .3), t = performance.now() / 1000;   // 좁은 화면(세로로 긴 폰)은 궤도를 세로로 더 키우고 아래로 내려서, 아기 만다라가 가운데 만다라 아래쪽 빈 곳까지 넓게 퍼짐
   let TR = null;   // 오늘 이름표가 차지하는 사각형: 아기 만다라가 여기에 닿지 않게 밀어냄
   { const mo = orbs.find(q => q.main); if (mo && mo.tagEl && !mo.fl) { const tg = mo.tagEl.firstElementChild, tw = tg ? tg.offsetWidth : 100, th = tg ? tg.offsetHeight : 26, ms = 1 + ((MSZ && mo.sz ? MSZ / mo.sz : .88) - 1) * sheetT, top = cy + Math.sin(t * .8) * 5 + py * 10 + mo.sz * ms / 2 + 8, mx = cx + px * 10; TR = { l: mx - tw / 2 - 6, r: mx + tw / 2 + 6, t: top - 4, b: top + th + 4 }; } }
   let UI = null;   // 좌상단 버튼(메뉴, 궤도 아이콘) 영역: 행성이 이 위를 지나면 닿기 전에 부드럽게 사라져 버튼과 겹치지 않음
   for (const id of ['hmb', 'crumb']) { const e = $(id); if (!e) continue; const q = e.getBoundingClientRect(); if (!q.width || !q.height) continue; UI = UI ? { l: Math.min(UI.l, q.left), t: Math.min(UI.t, q.top), r: Math.max(UI.r, q.right), b: Math.max(UI.b, q.bottom) } : { l: q.left, t: q.top, r: q.right, b: q.bottom }; }
   const uiFade = (x, y, half) => { if (!UI) return 1; const dx = Math.max(UI.l - x, 0, x - UI.r), dy = Math.max(UI.t - y, 0, y - UI.b), u = Math.max(0, Math.min(1, (Math.hypot(dx, dy) - half + 4) / 36)); return u * u * (3 - 2 * u); };
+  let PR = null;   // 손바닥 버튼(카메라) 자리: 아기 만다라가 이 둘레로는 들어오지 않고 비켜 돌아감 (손바닥 반지름 22px + 여유 14px)
+  { const pb = $('palmb'), mo = orbs.find(q => q.main); if (pb && pb.style.display !== 'none' && mo && mo.el) { const r = mo.el.getBoundingClientRect(); PR = { x: r.left + r.width / 2, y: Math.min(r.bottom + 52, H - BOTTOM_KEEP - 70) + 22, r: 36 }; } }
+  const avoidPalm = (o, x, y, rad, ymax) => {   // 밀려날 '목표 위치'를 구하고, 행성은 거기로 매 프레임 조금씩만 다가감 (튕기듯 휙 가지 않고 미끄러지듯 비킴)
+    y = Math.min(y, ymax); let tx = 0, ty = 0;
+    if (PR) {
+      const need = rad + PR.r; let dx = x - PR.x, dy = y - PR.y, d = Math.hypot(dx, dy);
+      if (d < need) {
+        if (d < .01) { dx = 1; dy = 0; d = 1; }
+        let nx = PR.x + dx / d * need, ny = PR.y + dy / d * need;
+        if (ny > ymax) { ny = ymax; const h = Math.sqrt(Math.max(0, need * need - (ny - PR.y) * (ny - PR.y))); nx = PR.x + (x >= PR.x ? 1 : -1) * h; }
+        tx = nx - x; ty = ny - y;
+      }
+    }
+    const e = tx || ty ? .085 : .06;   // 밀려날 때는 천천히 비키고, 손바닥을 지나면 더 천천히 제자리로 돌아옴
+    o.pdx = (o.pdx || 0) + (tx - (o.pdx || 0)) * e; o.pdy = (o.pdy || 0) + (ty - (o.pdy || 0)) * e;
+    if (Math.abs(o.pdx) < .05 && !tx) o.pdx = 0; if (Math.abs(o.pdy) < .05 && !ty) o.pdy = 0;
+    return [x + o.pdx, Math.min(y + o.pdy, ymax)];
+  };
   for (const o of orbs) {
     if (o.fl) {   // 지난 달의 행성: 앞쪽(화면 가운데)은 크고 선명하게, 뒤쪽(위)은 작고 흐리게. 화면 가장자리에서는 서서히 사라져 잘려 보이지 않음. 호버하면 커지고 빙글 돎
       const a = o.th + angle, sx = Math.sin(a), cz = Math.cos(a), k = (cz + 1) / 2;
-      o.hs = (o.hs || 0) + ((o.hov ? 1 : 0) - (o.hs || 0)) * .18; const hs = o.hs, scale = (.6 + .55 * k) * (1 + .3 * hs), x = cx + sx * o.RXF * o.rr + px * 12 * k; let y = o.cyf + cz * o.RYF * o.rr + o.y + Math.sin(t * .6 + o.th * 3) * 6 + py * 12 * k - sheetT * H * .05; y = Math.min(y, H - BOTTOM_KEEP - o.sz * scale / 2);   // 아래쪽 Customize 글자와 겹치지 않게
+      o.hs = (o.hs || 0) + ((o.hov ? 1 : 0) - (o.hs || 0)) * .18; let hs = o.hs, scale = (.6 + .55 * k) * (1 + .3 * hs), x = cx + sx * o.RXF * o.rr + px * 12 * k; let y = o.cyf + cz * o.RYF * o.rr + o.y + Math.sin(t * .6 + o.th * 3) * 6 + py * 12 * k - sheetT * H * .05; [x, y] = avoidPalm(o, x, y, o.sz * scale / 2 * .92, H - BOTTOM_KEEP - o.sz * scale / 2);   // 아래쪽 Customize 글자와 겹치지 않게 + 손바닥 버튼 피하기
       const half = o.sz * scale / 2, edge = Math.max(0, Math.min(1, Math.min(x, W - x) / (half * 1.4 + 30))), fade0 = edge * edge * (3 - 2 * edge), ty = Math.max(0, Math.min(1, (y - 50) / (half * 1.2 + 40))), fade = fade0 * (ty * ty * (3 - 2 * ty));   // 좌우 가장자리·위쪽 띠 근처에서는 닿기 전에 부드럽게 투명해짐
       o.rot = (o.rot || 0) + .7 * hs; o.svg.style.rotate = o.rot.toFixed(1) + 'deg';
       o.el.style.transform = `translate(${(x - o.sz / 2).toFixed(1)}px,${(y - o.sz / 2).toFixed(1)}px) scale(${scale.toFixed(3)})`;
@@ -1030,10 +1054,10 @@ function placeOrbs() { // 지난 날 행성은 오늘의 만다라를 둘러싼 
       continue;
     }
     const a = o.th + angle, sx = Math.sin(a), cz = Math.cos(a), k = (cz + 1) / 2;
-    o.hs = (o.hs || 0) + ((o.hov ? 1 : 0) - (o.hs || 0)) * .18; const hs = o.hs, scale = (.5 + .5 * k) * (1 + 1.1 * (o.hk || 1) * hs); let x = cx + sx * Rx * o.rr + px * 14 * k, y = cy - H * .05 + cz * Ry * .92 * o.rr + o.y + py * 14 * k;   // 아기 만다라 궤도는 가운데 만다라보다 위로 올리고 세로로 살짝 낮춤
+    o.hs = (o.hs || 0) + ((o.hov ? 1 : 0) - (o.hs || 0)) * .18; const hs = o.hs, scale = (.5 + .5 * k) * (1 + 1.1 * (o.hk || 1) * hs); let x = cx + sx * Rx * o.rr + px * 14 * k, y = cy - H * (W < 640 ? 0 : .05) + cz * Ry * .92 * o.rr + o.y + py * 14 * k;   // 아기 만다라 궤도는 가운데 만다라보다 위로 올리고 세로로 살짝 낮춤
     if (y > cy) { const mo = orbs.find(q => q.main), need = (mo ? mo.sz / 2 : 0) * .98 + o.sz * scale / 2 + 40, dx = Math.abs(x - cx); if (dx < need) y = Math.max(y, cy + Math.sqrt(need * need - dx * dx)); } // 아래쪽 행성은 오늘 만다라와 겹치지 않게 밀어냄
     if (TR) { const rr = o.sz * scale / 2 * .92 + 8, nx = Math.max(TR.l, Math.min(x, TR.r)), ny = Math.max(TR.t, Math.min(y, TR.b)); let dx = x - nx, dy = y - ny, d = Math.hypot(dx, dy); if (d < rr) { if (d < .01) { dx = 0; dy = 1; d = 1; } x = nx + dx / d * rr; y = ny + dy / d * rr; } }   // 오늘 이름표와 겹치면 가장 가까운 방향으로 부드럽게 밀어냄
-    y = Math.min(y, H - BOTTOM_KEEP - o.sz * scale / 2);   // 아래쪽 Customize 글자와 겹치지 않게: 행성의 아랫면이 이 선을 넘지 않음
+    [x, y] = avoidPalm(o, x, y, o.sz * scale / 2 * .92, H - BOTTOM_KEEP - o.sz * scale / 2);   // 아래쪽 Customize 글자와 겹치지 않게: 행성의 아랫면이 이 선을 넘지 않음 + 손바닥 버튼 둘레는 비켜 감
     o.rot = (o.rot || 0) + 0.7 * hs; o.svg.style.rotate = o.rot.toFixed(1) + 'deg';   // 호버하면 빙글 돎
     o.el.style.transform = `translate(${(x - o.sz / 2).toFixed(1)}px,${(y - o.sz / 2).toFixed(1)}px) rotateY(${(-sx * TILT_DEG).toFixed(1)}deg) scale(${scale.toFixed(3)})`;
     const uf = uiFade(x, y, o.sz * scale / 2); o.el.style.opacity = (Math.min(1, .35 + .65 * Math.pow(k, .8) + hs) * uf * (1 - sheetT)).toFixed(2);   // 커스텀 시트가 열리면 배경 행성은 서서히 사라짐
@@ -1229,7 +1253,7 @@ async function openPolar(w, spec) {
   $('pcT').textContent = POLA.title; $('pcD').textContent = POLA.date;
   STK.list.forEach(t => t.el.remove()); STK.list = []; STK.sel = null; stkAdd('m'); stkSelect(null);   // 처음엔 그날의 만다라가 사진 가운데에
   const need = [spec.primary, spec.secondary].filter(e => e != null);
-  $('ptray').innerHTML = `<div class="ptlabel">Tap to add stickers</div><div class="ptile" data-k="m"><svg viewBox="${mandalaView(spec).box}">${mandalaInner(spec, 'plt', 1, null, POLA.ov)}</svg></div>` + need.map(e => `<div class="ptile" data-k="e" data-e="${e}">${elTileSVG(e)}</div>`).join('') + recommendAnimals(spec).slice(0, 4).map(b => `<div class="ptile" data-k="a" data-e="${b}">${tileSVG(b)}</div>`).join('');   // 오늘 필요한 오행의 모듈 + 오늘 어울리는 동물
+  $('ptray').innerHTML = `<div class="ptlabel">Tap to add stickers</div><div class="ptile" data-k="m"><svg viewBox="${mandalaView(spec).box}">${mandalaInner(spec, 'plt', 1, null, POLA.ov)}</svg></div>` + need.map(e => `<div class="ptile" data-k="e" data-e="${e}">${elTileSVG(e)}</div>`).join('') + recommendAnimals(spec).slice(0, 2).map(b => `<div class="ptile" data-k="a" data-e="${b}">${tileSVG(b)}</div>`).join('');   // 오늘 필요한 오행의 모듈 + 오늘 어울리는 동물
   $('polar').classList.remove('shot'); $('polar').classList.add('on'); POLA.t0 = performance.now(); if (!POLA.raf) polaLoop();
   try {
     POLA.stream = await getCam(1280, 960);
@@ -1269,6 +1293,29 @@ $('psave').onclick = async () => {
 };
 $('pclose').onclick = closePolar;
 $('focus').addEventListener('click', e => { if (e.target.id === 'focus') $('focus').classList.remove('on'); });
+// ---------- 뒤로가기: 카드·폴라로이드·시트·지난 달 같은 안쪽 화면에서는 웹을 나가지 않고 앱 안에서 한 단계씩만 닫음 ----------
+const isOn = id => $(id).classList.contains('on');
+const layerDepth = () => (isOn('polar') ? 1 : 0) + (isOn('csheet') ? 1 : 0) + (isOn('wrap') ? 1 : 0) + (isOn('focus') ? 1 : 0) + (isOn('monthuni') ? 1 : isOn('universe') && CTX.mode === 'month' ? 2 : 0) + (store.profile && (isOn('loginpg') || isOn('aboutpg') || isOn('input')) ? 1 : 0);   // 홈에서 몇 단계 안쪽에 있는지
+function closeTop() { if (isOn('polar')) closePolar(); else if (isOn('csheet')) closeSheet(); else if (isOn('wrap')) closeWrap(); else if (isOn('focus')) $('focus').classList.remove('on'); else if (isOn('monthuni')) exitMonths(); else if (isOn('universe') && CTX.mode === 'month') show('monthuni'); else if (isOn('loginpg') || isOn('aboutpg') || isOn('input')) enterUniverse(); }
+let HD = 0, HGO = false;   // 브라우저 기록에 쌓아 둔 단계 / 우리가 직접 되감는 중인지
+history.replaceState({ d: 0 }, '');
+setInterval(() => {
+  const d = layerDepth(); if (HGO || d === HD) return;
+  if (d > HD) { for (let i = HD + 1; i <= d; i++) history.pushState({ d: i }, ''); HD = d; }   // 안쪽으로 들어가면 기록을 한 칸씩 쌓음
+  else { const n = HD - d; HD = d; HGO = true; history.go(-n); }   // 화면의 닫기 버튼으로 나오면 기록도 같이 되감음
+}, 120);
+addEventListener('popstate', e => {
+  if (HGO) { HGO = false; return; }
+  const t = (e.state && e.state.d) || 0;
+  for (let i = 0; i < 6 && layerDepth() > t; i++) closeTop();
+  HD = t;
+});
+function goHome() {   // 상단 로고: 열려 있는 카드·폴라로이드·시트·리캡·지난 달·다른 페이지를 모두 닫고 만다라가 펼쳐진 홈으로
+  if (!store.profile) return;   // 아직 만다라를 만들기 전(첫 입력 화면)이면 돌아갈 홈이 없음
+  if (isOn('universe') && CTX.mode === 'home' && layerDepth() === 0) return;   // 이미 홈이면 아무 일도 없음
+  if (isOn('polar')) closePolar(); closeSheet(); closeWrap(); $('focus').classList.remove('on'); hmClose(); exitMonths();
+}
+document.addEventListener('click', e => { if (e.target.closest('#logo img, .abtitle, .ititle img')) goHome(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('polar').classList.contains('on')) { if (STK.sel) { stkSelect(null); return; } closePolar(); return; } if ($('csheet').classList.contains('on')) { closeSheet(); return; } if ($('wrap').classList.contains('on')) { closeWrap(); return; } if ($('focus').classList.contains('on')) $('focus').classList.remove('on'); else if ($('monthuni').classList.contains('on')) exitMonths(); else if (CTX.mode === 'month' && $('universe').classList.contains('on')) show('monthuni'); } });
 
 // 스페이스바: 톡 = 모듈 개수 6 → 8 → 12 순환(각자 원래 개수의 다음 칸부터), 꾹 = 가운데 만다라의 레이어들이 서로 다른 속도·방향으로 돌며 숨 쉬듯 커졌다 작아지며 만화경처럼 흐름 (손을 떼면 서서히 멈춤)
@@ -1390,8 +1437,25 @@ function dropTarget() {   // 지금 보이는 오늘의 만다라 (카드가 열
   const o = todayOrb(); return o ? { svg: o.svg, spec: o.spec } : null;
 }
 const tileSVG = b => animalIcon(b, deepFire(BRANCH_EL[b], EL[BRANCH_EL[b]].color));   // 12마리 모두 같은 크기·가운데 정렬
-const elGroup = e => { const c = deepFire(e, EL[e].color); return `<g stroke="${c}" stroke-width="${e === 2 ? 1 : e === 0 || e === 3 ? 1.1 : 2.1}" fill="${c}" fill-opacity=".55" stroke-linejoin="round" stroke-linecap="round">${modN(e, 300, 30)}</g>`; };
-const elTileSVG = e => `<svg viewBox="256 256 88 88">${elGroup(e)}</svg>`;   // 만다라 안과 같은 모양·선 굵기의 오행 모듈 하나
+const elGroup = (e, swo) => { const c = deepFire(e, EL[e].color); return `<g stroke="${c}" stroke-width="${swo != null ? swo : e === 2 ? 1 : e === 0 || e === 3 ? 1.1 : 2.1}" fill="${c}" fill-opacity=".55" stroke-linejoin="round" stroke-linecap="round">${modN(e, 300, 30)}</g>`; };
+const EL_BOX = {}, EL_RAW = {};   // 오행 모듈 타일: 5개 모듈이 서로 다르게 작게 보이던 것(보석은 아주 작고 물결은 더 큼)을 모두 같은 크기로 맞추고, 동물·윤곽 아이콘도 그 크기에 맞춰 줄임
+const elBox = e => {   // 그림 실제 크기(가장 긴 변)를 재서 보기 영역의 한 변 = 그 길이 / 채움 비율
+  if (EL_BOX[e]) return EL_BOX[e];
+  let m = 88;
+  try {
+    const h = document.createElement('div'); h.style.cssText = 'position:fixed;left:-9999px;top:0;width:200px;height:200px;visibility:hidden;pointer-events:none';
+    h.innerHTML = `<svg viewBox="256 256 88 88" width="200" height="200">${elGroup(e)}</svg>`; document.body.appendChild(h);
+    const g = h.querySelector('g').getBBox(); h.remove();
+    if (g.width > 0 && g.height > 0) { EL_RAW[e] = Math.max(g.width, g.height); m = null; EL_BOX[e] = { cx: g.x + g.width / 2, cy: g.y + g.height / 2 }; }
+  } catch (_) {}
+  if (m) { EL_RAW[e] = 30; EL_BOX[e] = { cx: 300, cy: 300 }; }
+  return EL_BOX[e];
+};
+const elFill = () => { let s = 0; for (let e = 0; e < 5; e++) { elBox(e); s += EL_RAW[e] / 88; } return s / 5; };   // 기존 오행 모듈이 88칸을 채우던 평균 비율 = 모든 아이콘이 맞출 크기
+const EL_F = elFill();
+document.documentElement.style.setProperty('--tf', (EL_F / .85).toFixed(3));   // 동물·윤곽 아이콘(칸의 약 85%를 채움)을 EL_F 만큼으로 줄이는 배율
+const elTileSVG = e => { const c = elBox(e), side = EL_RAW[e] / EL_F, swo = e === 4 ? +(1.1 * side / (EL_RAW[3] / EL_F)).toFixed(3) : null;   // 수(물결)는 선이 2.1 이라 금(1.1)보다 진해 보임: 타일에서 화면에 그려지는 선 굵기가 금과 같아지게 (모듈마다 보기 영역 크기가 달라 그 비율만큼 보정)
+  return `<svg viewBox="${(c.cx - side / 2).toFixed(1)} ${(c.cy - side / 2).toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}">${elGroup(e, swo)}</svg>`; };   // 만다라 안과 같은 모양·선 굵기의 오행 모듈 하나
 function paintToday() {
   const o = todayOrb(); if (o) o.svg.innerHTML = mandalaInner(o.spec, o.uid, 1, o.main ? MAIN_ROT : null, TODAY_OV);
   const f = $('focus').querySelector('svg'); if ($('focus').classList.contains('on') && FOCUS_TODAY && f) f.innerHTML = mandalaInner(FOCUS_TODAY.spec, 'f', 1, FOCUS_TODAY.rot, TODAY_OV);
@@ -1404,7 +1468,7 @@ function buildSheet() {
   buildShapes(); $('csheet').classList.remove('more'); $('cmore').textContent = '다른 동물 보기 ▾';
 }
 const SHAPE_NAMES = ['꽃잎', '별', '덩어리', '팔각형', '원'];   // 오행 번호(목·화·토·금·수) 순서의 윤곽 이름
-const shapeTile = e => { const sh = shapeFn(e, e === 3 ? 8 : 12); let d = ''; for (let i = 0; i <= 90; i++) { const φ = i / 90 * 6.2832, r = sh(φ) * 17; d += (i ? 'L' : 'M') + (20 + Math.sin(φ) * r).toFixed(1) + ' ' + (20 - Math.cos(φ) * r).toFixed(1); } return `<svg viewBox="0 0 40 40"><path d="${d}Z" fill="${EL[e].color}" fill-opacity=".75"/></svg>`; };
+const shapeTile = e => { const sh = shapeFn(e, e === 3 ? 8 : 12); let d = ''; for (let i = 0; i <= 90; i++) { const φ = i / 90 * 6.2832, r = sh(φ) * 17 * (e === 4 ? .928 : 1); d += (i ? 'L' : 'M') + (20 + Math.sin(φ) * r).toFixed(1) + ' ' + (20 - Math.cos(φ) * r).toFixed(1); } return `<svg viewBox="0 0 40 40"><path d="${d}Z" fill="${EL[e].color}" fill-opacity=".75"/></svg>`; };
 function buildShapes() {   // 만다라 전체 윤곽(형태) 고르기: 지금 쓰는 윤곽에 표시
   const cur = TODAY_OV && TODAY_OV[LAYERS] != null ? TODAY_OV[LAYERS] : todaySpec().primary;
   $('cshapes').innerHTML = [0, 1, 2, 3, 4].map(e => `<div class="cshape${e === cur ? ' on' : ''}" data-s="${e}"><div class="ico">${shapeTile(e)}</div></div>`).join('');
@@ -1488,6 +1552,13 @@ $('csheet').addEventListener('pointerdown', () => ctip.classList.remove('on'), t
 $('chandle').addEventListener('click', openSheet);
 $('cmore').addEventListener('click', () => { const on = $('csheet').classList.toggle('more'); $('cmore').textContent = on ? '접기 ▴' : '다른 동물 보기 ▾'; });
 $('cdone').addEventListener('click', closeSheet);
+(function () {   // 색 버튼 (Space 와 같은 동작): 톡 = 배경 색 다음 칸 / 꾹 = 색 띠가 흐름 (손 떼면 서서히 멈춤). 키보드가 없는 모바일용
+  const b = $('ccolor'); let t = 0, long = false, down = false;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); down = true; long = false; t = setTimeout(() => { long = true; startAuraFlow(); }, AURA_FLOW.hold); });
+  const up = (e, cancel) => { if (!down) return; down = false; clearTimeout(t); if (long) { AF.held = false; return; } if (!cancel && sheetOn()) nextAuraColor(); };
+  b.addEventListener('pointerup', e => up(e, false)); b.addEventListener('pointerleave', e => up(e, true)); b.addEventListener('pointercancel', e => up(e, true));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+})();
 $('cdreset').addEventListener('click', () => { logAct(1); TODAY_OV = null; AURA_PH = 0; saveCustom(); paintToday(); buildShapes(); });
 (function () {   // 손잡이를 위로 쓸어 올리면 열리고, 시트 손잡이를 아래로 쓸면 닫힘
   const drag = (el, dir, fn) => { let y0 = null; el.addEventListener('pointerdown', e => { y0 = e.clientY; }); addEventListener('pointermove', e => { if (y0 !== null && (e.clientY - y0) * dir > 28) { y0 = null; fn(); } }); addEventListener('pointerup', () => { y0 = null; }); };
@@ -1509,10 +1580,12 @@ function pastMonths(count = 12) {   // 이번 달(맨 앞) + 지난 11개월. �
   return out;
 }
 const FADE_IDS = ['field', 'hero', 'hint', 'cta', 'crumb'];
+let LEAVING_HOME = false;   // 홈에서 Monthly Orbits 로 넘어가는 중: 손바닥 버튼은 맨 처음에 바로 사라지고 그동안 다시 나타나지 않음
 function enterMonths() {
+  LEAVING_HOME = true; { const pb = $('palmb'); pb.classList.remove('fadein'); pb.style.display = 'none'; }
   FADE_IDS.forEach(id => { const el = $(id); el.style.transition = id === 'field' ? 'opacity .55s ease, transform .7s ease' : 'opacity .45s ease'; el.style.opacity = 0; });
   $('field').style.transform = 'scale(.55) rotate(10deg)';
-  setTimeout(() => { buildMonths(); show('monthuni'); }, 600);
+  setTimeout(() => { LEAVING_HOME = false; buildMonths(); show('monthuni'); }, 600);
 }
 function resetUniverseStyles() { FADE_IDS.forEach(id => { const el = $(id); el.style.transition = ''; el.style.opacity = ''; el.style.transform = ''; }); }
 function exitMonths() { CTX.mode = 'home'; resetUniverseStyles(); enterUniverse(); }
@@ -1607,7 +1680,7 @@ const RC = (() => {
     let CT = null; if (tall) { const k = 1080 / innerWidth, tp = 76 * k, bt = 140 * k, av = H - tp - bt, sc = Math.min(1, av / 1730); CT = { s: sc, x: 540 * (1 - sc), y: tp + (av - 1730 * sc) / 2 - 40 * sc }; }   // 세로 화면 전체: 포스터 내용(y 40~1770)을 위 Back, 아래 버튼 사이에 맞춰 넣음
     const R = rng(w.y * 100 + w.m + 11), TR = rng(w.y * 100 + w.m + 7), specs = w.per.map(x => x.sp), cap = c => hslMix(c, c, 0, .92, .7), top = w.top, word = MON[w.m - 1].toUpperCase(), mon = MON[w.m - 1];
     MOD_HIDE = true; const art = specs.map((sp, i) => ({ inner: mandalaInner(sp, 'rcd' + i, 1), box: mandalaView(sp).box })); MOD_HIDE = false;   // 일별 만다라: 모듈은 빼고 윤곽·배경색만
-    const tiles = ex ? [] : (api.tiles = []), chs = word.split(''), nC = chs.length, span = nC * LET.cols + (nC - 1) * LET.gapK, pc = web ? Math.min(29, W * .45 / span) : LET.w / span, lw = LET.cols * pc, lh = LET.rows * pc, mx = web ? W / 2 : LET.cx, my = web ? 330 : LET.cy, dots = chs.map(pixelDots), SC = scatter(dots.reduce((a, d) => a + d.length, 0), TR, W, H, web ? 90 : 130).map(([x, y]) => CT ? [(x - CT.x) / CT.s, (y - CT.y) / CT.s] : [x, y]);   // 세로 전체 화면: 흩어진 만다라는 화면 전체에 퍼지게
+    const tiles = ex ? [] : (api.tiles = []), chs = word.split(''), nC = chs.length, span = nC * LET.cols + (nC - 1) * LET.gapK, pc = web ? Math.min(29, W * .45 / span) : 860 / span,   /* 글자 도트 가로폭: 세로 화면과 저장 이미지 모두 860 (예전 640 은 너무 작았음) */ lw = LET.cols * pc, lh = LET.rows * pc, mx = web ? W / 2 : LET.cx, my = web ? 330 : LET.cy, dots = chs.map(pixelDots), SC = scatter(dots.reduce((a, d) => a + d.length, 0), TR, W, H, web ? 90 : 130).map(([x, y]) => CT ? [(x - CT.x) / CT.s, (y - CT.y) / CT.s] : [x, y]);   // 세로 전체 화면: 흩어진 만다라는 화면 전체에 퍼지게
     let g = 0;   // 날짜는 글자를 가로질러 이어서 1일부터 차례로 (점이 달 일수보다 많으면 다시 1일부터)
     chs.forEach((ch, li) => { const lx = mx - (nC * lw + (nC - 1) * LET.gapK * pc) / 2 + li * (lw + LET.gapK * pc), ly = my - lh / 2; dots[li].forEach(([c, r]) => { tiles.push({ day: g % w.dim + 1, tx: lx + (c + .5) * pc + (TR() - .5) * TILE.jit * 2, ty: ly + (r + .5) * pc + (TR() - .5) * TILE.jit * 2, tr: (TR() - .5) * TILE.rot * 2, ts: pc * LET.tileK * (.96 + TR() * .08), sx: SC[g][0], sy: SC[g][1], sr: (TR() - .5) * 400, ss: (web ? 80 : 66) * (SCAT.min + TR() * (SCAT.max - SCAT.min)), delay: g * 24 + TR() * 260, ph: TR() * 6.28 }); g++; }); });
     const tend = TL.hold + TL.dur + Math.max(...tiles.map(q => q.delay)); if (!ex) { api.tend = tend; api.end = tend + 1000; }
@@ -1620,9 +1693,10 @@ const RC = (() => {
     specs.forEach((sp, i) => { shapeDays[sp.primary].push(i + 1); const b = recommendAnimals(sp)[0]; (animDays[b] = animDays[b] || []).push(i + 1); });
     const fs = shapeDays.map(a => a.length).indexOf(Math.max(...shapeDays.map(a => a.length))), fa = +Object.keys(animDays).sort((x, y) => animDays[y].length - animDays[x].length || Math.max(...animDays[y]) - Math.max(...animDays[x]))[0];
     const dayUse = (d, x, y, z) => `<use href="#rcsym${d - 1}" x="${x}" y="${y}" width="${z}" height="${z}"/>`, aCol = deepFire(BRANCH_EL[fa], EL[BRANCH_EL[fa]].color), eCol = deepFire(fs, EL[fs].color), eIcon = (x, y, z) => `<g transform="translate(${x + z / 2} ${y + z / 2}) scale(${(z / 58).toFixed(3)}) translate(-300 -300)" stroke="${eCol}" fill="${eCol}" fill-opacity=".6" stroke-width="${fs === 2 ? 1 : fs === 0 || fs === 3 ? 1.1 : 2.1}" stroke-linejoin="round" stroke-linecap="round">${modN(fs, 300, 30)}</g>`, aIcon = (x, y, z) => animalIcon(fa, aCol).replace('<svg ', `<svg x="${x}" y="${y}" width="${z}" height="${z}" `);
-    const cellA = (i, label, art, value, cap, tip) => { const SWd = span * pc, cw = SWd / 4, cx = W / 2 - SWd / 2 + i * cw + cw / 2;   // A안: 글자 폭에 맞춘 한 줄 네 칸, 위에 작은 그림, 아래 라벨·값·설명, 칸 사이 얇은 선
+    const cellA = (i, label, art, value, cap, tip) => { const SWd = span * pc, cw = Math.max(SWd / 4, 205), cx = W / 2 - cw * 2 + i * cw + cw / 2;   // 칸 너비는 글자 폭의 1/4 이되 최소 205: 브라우저를 좁히면 글자가 작아져 칸이 줄고 라벨·값·설명이 서로 겹치던 것을 막음 (글자 크기는 그대로)
+        // A안: 글자 폭에 맞춘 한 줄 네 칸, 위에 작은 그림, 아래 라벨·값·설명, 칸 사이 얇은 선
       return `<g class="stat" data-tip="${tip}"><rect x="${cx - cw / 2}" y="700" width="${cw}" height="240" fill="transparent"/>${i ? `<line x1="${cx - cw / 2}" y1="730" x2="${cx - cw / 2}" y2="920" stroke="${INK}" stroke-opacity=".25" stroke-width="1.2"/>` : ''}${art(cx - 30, 714, 60)}${T(cx, 820, label.replace('MOST NEEDED ', 'NEEDED '), 12, 'fw3', DIM, 'middle', 'letter-spacing="3"')}${T(cx, 874, value, 34, 'fw3 rctitle', INK, 'middle')}${T(cx, 908, cap, 14, 'fw3', DIM, 'middle')}</g>`; };
-    const cell = (x, y, label, art, value, cap, tip) => web ? cellA(x + y * 2, label, art, value, cap, tip) : `<g class="stat" data-tip="${tip}"><rect x="${x - 14}" y="${y - 34}" width="470" height="212" rx="22" fill="transparent"/>${T(x, y, label, 22, 'fw3', INK, 'start', 'letter-spacing="4"')}${art(x - 6, y + 22, 150)}${T(x + 170, y + 108, value, 64, 'fw3', INK, 'start')}${T(x + 170, y + 156, cap, 26, 'fw3', DIM, 'start')}</g>`;
+    const cell = (x, y, label, art, value, cap, tip) => web ? cellA(x + y * 2, label, art, value, cap, tip) : `<g class="stat" data-tip="${tip}"><rect x="${x - 14}" y="${y - 34}" width="470" height="212" rx="22" fill="transparent"/>${T(x, y, label, 22, 'fw3', INK, 'start', 'letter-spacing="4"')}${art(x + 8, y + 40, 112)}${T(x + 140, y + 108, value, 64, 'fw3', INK, 'start', 'letter-spacing="-5"')}${T(x + 140, y + 156, cap, 26, 'fw3', DIM, 'start')}</g>`;
     const CL = web ? [0, 1] : COL, RW = web ? [0, 1] : ROW;   // 웹(A안)에서는 칸 번호 (가로 0~1, 세로 0~1 → 0..3 순서)
     const stats = cell(CL[0], RW[0], 'BEST DAY', (x, y, z) => dayUse(hl.bal.d, x, y, z), `${mon} ${hl.bal.d}`, '✦ most balanced', '목·화·토·금·수 다섯 기운이 한쪽으로 쏠리지 않고 가장 고르게 모인 날이에요. 이 달에서 기운이 가장 안정적이었던 하루라, 이런 날의 리듬을 기억해 두면 좋아요.')
       + cell(CL[1], RW[0], 'MOST ACTIVE', hl.act ? (x, y, z) => dayUse(hl.act.d, x, y, z) : () => '', hl.act ? `${mon} ${hl.act.d}` : '—', hl.act ? `×${hl.act.n} interactions` : 'no interaction yet', hl.act ? `이 달에 만다라와 인터랙션을 가장 많이 한 날이에요(${hl.act.n}번). 마음이 가장 많이 움직였거나, 나를 꾸미고 싶었던 날일지도 몰라요.` : '이 달은 아직 인터랙션 기록이 없어요. 10월부터 하루하루 인터랙션 횟수를 기록해요.')
@@ -1633,7 +1707,7 @@ const RC = (() => {
     return `${bgGrad(w.order, W, H)}${stars}<defs>${syms}${grain}</defs>
     ${CT ? `<g transform="translate(${CT.x.toFixed(1)} ${CT.y.toFixed(1)}) scale(${CT.s.toFixed(4)})">` : ''}<g>${tl}</g>
     <g class="rctx" opacity="${a0}">${web ? T(W / 2, 106, 'MONTHLY RECAP', 30, 'fw3 rctitle', INK, 'middle', 'letter-spacing="10"') : T(70, 96, 'MONTHLY RECAP', 40, 'fw3 rctitle', INK, 'start', 'letter-spacing="10"')}<g transform="translate(0 ${web ? -100 : 0})">${statsG}</g></g>${CT ? '</g>' : ''}
-    ${ex ? T(540, 1828, 'Tiny World', 34, 'fw3', INK, 'middle', 'letter-spacing="10"') : ''}
+    ${ex ? (RC_LOGO ? `<image href="${RC_LOGO}" x="448" y="1784" width="184" height="60" preserveAspectRatio="xMidYMid meet"/>` : T(540, 1828, 'Tiny World', 34, 'fw3', INK, 'middle', 'letter-spacing="10"')) : ''}
     <rect width="${W}" height="${H}" filter="url(#rcgr)" opacity=".1" style="mix-blend-mode:multiply;pointer-events:none"/>`;
   };
   return api;
@@ -1652,10 +1726,12 @@ function wrapHTML(w) {   // 1080×1920 (9:16): 일별 만다라가 흩어졌다�
   <div class="wbtns"><button class="btn main" id="wgo">Enter this month</button>
   <div class="wsub"><button class="btn wic" id="wreplay" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/></svg></button><button class="btn wic" id="wsave" title="Save PNG" aria-label="Save PNG"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></button></div></div>`;
 }
-let RC_FONT = null;
+let RC_FONT = null, RC_LOGO = '';   // RC_LOGO: 저장 이미지 아래에 넣을 우리 로고(title.svg)를 data 주소로 바꾼 것
+async function loadRecapLogo() { if (RC_LOGO) return; try { RC_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await (await fetch('title.svg?v=3')).text()); } catch (e) {} }
 async function saveRecapPNG() {   // 월 정산 포스터를 1080×1920 PNG 로 (글자가 모두 나타난 완성 모습, 글꼴을 SVG 안에 심어서 어디서든 같은 글꼴)
   const L = RC.last; if (!L) return; $('wsave').classList.add('busy');
   try {
+    await loadRecapLogo();
     if (RC_FONT === null) { RC_FONT = ''; try { const b = await (await fetch('fonts/Montserrat-VariableFont_wght.ttf')).arrayBuffer(); let bin = ''; const u = new Uint8Array(b); for (let i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); RC_FONT = `@font-face{font-family:'Montserrat';src:url(data:font/ttf;base64,${btoa(bin)}) format('truetype');font-weight:100 900}`; const b2 = await (await fetch('fonts/BitcountSingle.ttf')).arrayBuffer(); let bin2 = ''; const u2 = new Uint8Array(b2); for (let i = 0; i < u2.length; i += 8192) bin2 += String.fromCharCode.apply(null, u2.subarray(i, i + 8192)); RC_FONT += `@font-face{font-family:'Bitcount Single';src:url(data:font/ttf;base64,${btoa(bin2)}) format('truetype');font-weight:100 900}.rctitle{font-family:'Bitcount Single',sans-serif}`; } catch (e) {} }
     const inner = RC.build(L.w, L.hl, 'poster', true).replace(/<use href="(#[^"]+)"/g, '<use href="$1" xlink:href="$1"'), svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1920" width="1080" height="1920" font-family="Bitcount Single, SUITE, sans-serif"><style>${RC_FONT}.fw2{font-weight:200}.fw3{font-weight:300}.fw4{font-weight:400}</style>${inner}</svg>`;
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })), img = new Image();
@@ -1694,7 +1770,7 @@ function buildMonths() {
   const gap = base * (small ? .36 : .31), pad = W * .2, nodes = []; track.innerHTML = '';
   list.forEach(({ y, m, cur }, i) => {
     const sm = monthSummary(y, m), sz = base * (small ? .33 : .27) * (.9 + (((i * 37) % 13) / 13) * .2);
-    const cx = pad + i * gap, cy = H * .49 + Math.sin(i * .9) * H * .15 + (i % 2 ? -1 : 1) * H * .04; nodes.push({ x: cx, y: cy, r: sz / 2 });
+    const cx = pad + i * gap, cy = H * .49 + Math.sin(i * .9) * H * .045 + (i % 2 ? -1 : 1) * H * .035;   // 위아래는 조금씩만 지그재그 (예전 .15 / .04 는 너무 역동적) nodes.push({ x: cx, y: cy, r: sz / 2 });
     const el = document.createElement('div');
     el.className = 'mplanet dplanet';
     el.style.cssText = `left:${(cx - sz / 2).toFixed(1)}px;top:${(cy - sz / 2).toFixed(1)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;animation-delay:${i * 90}ms;--pc:${EL[sm.need].color};--fd:${6 + (i * 7) % 5}s;--dl:${-((i * 13) % 6)}s`;
@@ -1705,10 +1781,10 @@ function buildMonths() {
   const trackW = pad + list.length * gap + W * .1; MU.minX = Math.min(0, W - trackW);
   track.style.width = trackW + 'px'; track.style.transform = 'translateX(0)';
   let lines = '';   // 별자리처럼: 이웃한 달 행성끼리(행성 가장자리에서 가장자리까지) 아주 얇은 선으로 잇고, 끝에 작은 점
-  const link = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, ra = a.r * .8 + 6, rb = b.r * .8 + 6; if (L < ra + rb + 20) return; const x1 = a.x + ux * ra, y1 = a.y + uy * ra, x2 = b.x - ux * rb, y2 = b.y - uy * rb; lines += `<path class="ln" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`; };
+  const link = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, ra = a.r * .75 + 6, rb = b.r * .75 + 6; if (L < ra + rb + 8) return; const x1 = a.x + ux * ra, y1 = a.y + uy * ra, x2 = b.x - ux * rb, y2 = b.y - uy * rb; lines += `<path class="ln" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`; };
   for (let i = 0; i + 1 < nodes.length; i++) link(nodes[i], nodes[i + 1]);
   track.insertAdjacentHTML('afterbegin', `<svg class="mlines" width="${trackW}" height="${H}" viewBox="0 0 ${trackW} ${H}" style="animation:lineIn 1.2s ease .7s both"><g opacity=".34">${lines}</g></svg>`);
-  $('mhead').innerHTML = `<b>Monthly Orbits</b><span>Swipe sideways, then click a planet to spin that month's mandalas</span>`;
+  $('mhead').innerHTML = `<b>Monthly Orbits</b><span>Swipe sideways, then tap a planet</span>`;
 }
 (function () { // 옆으로 밀기(터치패드/휠) + 드래그
   const f = $('mfield'); let down = null;
@@ -2020,7 +2096,7 @@ $('hmb').addEventListener('click', e => { e.stopPropagation(); const o = $('hm')
 try { if (localStorage.getItem('tiny-world-palm-used')) $('palmb').classList.add('used'); } catch (e) {}
 $('palmb').addEventListener('click', () => { $('palmb').classList.add('used'); try { localStorage.setItem('tiny-world-palm-used', '1'); } catch (e) {} CAM.on ? camStop() : camStart(); });
 function updatePalm() {   // 가운데 만다라 바로 아래(화면 아래쪽 Customize 자리는 피해서)에 두고, 카메라를 쓸 수 있는 화면에서만 보임
-  const b = $('palmb'), o = typeof orbs !== 'undefined' && orbs.find(x => x.main), show = camOK() && !sheetOn() && !!o;
+  const b = $('palmb'), o = typeof orbs !== 'undefined' && orbs.find(x => x.main), show = camOK() && !sheetOn() && !!o && !LEAVING_HOME;
   const wasHidden = getComputedStyle(b).display === 'none';
   b.style.display = show ? 'grid' : 'none'; if (!show) { b.classList.remove('fadein'); return; }
   const r = o.el.getBoundingClientRect(), y = Math.min(r.bottom + 52, innerHeight - BOTTOM_KEEP - 70);
