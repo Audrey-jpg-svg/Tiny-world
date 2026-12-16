@@ -218,7 +218,9 @@
   #palmb::before{content:attr(data-l);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
   #palmb:hover::before{opacity:1}#palmb:hover svg{transform:scale(1.12)}
   #palmb.used .pi{animation:none}   /* 한 번 눌러 본 뒤에는 떠다니지 않음 */
-  #palmb.on{color:#e0709a}#palmb.on svg{animation:palmwave 1.6s ease-in-out infinite;transform-origin:50% 90%}#palmb.on::before{content:"Open your palm";color:#e0709a;opacity:1}
+  #palmb.on{color:#e0709a}#palmb.on svg{animation:palmwave 1.6s ease-in-out infinite;transform-origin:50% 90%}#palmb.on::before{opacity:0}   /* 카메라가 켜져도 아이콘 아래 문구는 계속 띄우지 않음 (대신 만다라 위에 잠깐 #palmhint) */
+  #palmhint{position:fixed;left:0;top:0;z-index:23;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:18px;letter-spacing:.06em;color:#e0709a;text-shadow:0 0 12px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9);opacity:0}
+  #palmhint.go{animation:palmhint 2.6s ease-in-out both}@keyframes palmhint{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0}}   /* 만다라 위에서 페이드 인, 잠깐 머물고, 페이드 아웃
   #palmb.load svg{animation:hmpulse 1s ease-in-out infinite}
   #palmb.fadein{animation:palmfade .4s ease-out both}@keyframes palmfade{from{opacity:0}to{opacity:1}}   /* 처음 나타날 때: 위에서 떨어지지 않고 그 자리에서 짧게 페이드 인 */
   @keyframes palmbob{50%{transform:translateY(-4px)}}@keyframes palmwave{25%{transform:rotate(10deg)}75%{transform:rotate(-10deg)}}
@@ -269,7 +271,7 @@
   .wbtns{display:flex;flex-direction:column;gap:12px;align-items:stretch}
   .wcol{display:flex;flex-direction:column;align-items:center;gap:8px}
   #wrap.web{padding:0;overflow:hidden;display:none}#wrap.web.on{display:block}   /* 가로 화면: 포스터 대신 화면 전체 */
-  #wrap.web .wcol{position:absolute;inset:0}#wrap.web .wart{width:100%;height:100%;aspect-ratio:auto;animation:wcFade .8s ease both}#wrap.web .wbtns{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;z-index:2;align-items:center}   /* Enter this month 는 화면 아래 가운데 */
+  #wrap.web .wcol{position:absolute;inset:0}#wrap.web .wart{width:100%;height:100%;aspect-ratio:auto;animation:wcFade .8s ease both}#wrap.web .wbtns{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom));z-index:2;align-items:center}#wrap.web.tall .wbtns{flex-direction:column;gap:4px;bottom:calc(18px + env(safe-area-inset-bottom))}   /* 세로 전체 화면: Enter this month 아래에 아이콘 */   /* Enter this month 는 화면 아래 가운데 */
   .rch{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .8s ease-out}.rch:hover{transform:scale(1.25);animation:rise .7s ease-out both,drift 3s ease-in-out .7s infinite}   /* 둥실둥실: 부드럽게 커지고 천천히 떠다님 (튀지 않음) */
   @keyframes rise{from{transform:scale(1)}to{transform:scale(1.25)}}
   @keyframes drift{0%,100%{transform:scale(1.25) translateY(0) rotate(0)}30%{transform:scale(1.25) translateY(-5px) rotate(1.5deg)}70%{transform:scale(1.25) translateY(-2px) rotate(-1.5deg)}}
@@ -371,6 +373,27 @@
   #form input[type=date],#form input[type=time]{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-bottom:1.5px solid var(--ink);padding:10px 0}
   .rctitle{font-family:'Bitcount Single','Montserrat',sans-serif!important;font-weight:300!important}   /* 먼슬리 리캡 타이틀 */
   *{}   /* 영어 글꼴(Montserrat) 굵기는 모두 일반 */
+  /* 로그인, About: 기존 화면(운세 카드, Customize, 손바닥 아이콘 등) 위에 덧씌워지지 않고 새 화면으로 덮음 */
+  #loginpg,#aboutpg{z-index:35;background:radial-gradient(100% 90% at 8% 12%,var(--b1) 0,transparent 100%),radial-gradient(100% 90% at 92% 90%,var(--b2) 0,transparent 100%),radial-gradient(75% 70% at 92% 10%,var(--b3) 0,transparent 100%),radial-gradient(75% 70% at 8% 92%,var(--b4) 0,transparent 100%),radial-gradient(60% 55% at 50% 50%,var(--b5) 0,transparent 100%),var(--bgbase)}
+  /* 모바일 전용 */
+  @media(max-width:600px){
+    .ititle{margin-bottom:26px}.ititle img{height:58px}   /* 생년월일 화면 로고 작게 */
+    #input .center{padding-left:48px;padding-right:48px}   /* 입력칸 좌우 여백 넉넉하게 */
+    #form.card{gap:10px}#form label{font-size:12px}#form input[type=date],#form input[type=time]{padding:8px 0;font-size:14px}
+    .tfield .tchk{font-size:12px}
+    .kw{font-size:20px;margin:4px 0 16px}   /* 일일운세 제목 */
+    .desc{font-size:14px;line-height:1.7;margin-bottom:18px}
+    .badge{font-size:13px}
+    #logo{top:calc(15px + env(safe-area-inset-top));line-height:0}#logo img{height:30px}   /* 상단 로고: 작게, 양옆 아이콘(위 12px, 높이 36px)과 세로 중심 맞춤 (중심 30px) */
+    #chandle{font-size:11px}   /* 하단 Customize: 아기 만다라 날짜 글자(11px)와 같은 크기 */
+    /* 커스텀 시트: 그래픽, 형태 모두 작게 해서 한 줄에 다 보이게 */
+    #csheet{padding-left:12px;padding-right:12px}
+    .ctiles,.cshapes{gap:2px}
+    .ico{height:40px}
+    .ctile{width:52px;padding:2px}.ctile svg,.ctile[data-e] svg{width:38px;height:38px}
+    .cshape{width:52px;padding:2px}.cshape svg{width:36px;height:36px}
+    .cdiv{margin:0 18%}
+  }
 </style>
 </head>
 <body>
@@ -458,6 +481,7 @@
 <div id="wrap"></div>
 <button id="chandle" aria-label="Customize today's mandala"><i></i>Customize</button>
 <div id="cghost"></div>
+<div id="palmhint" aria-live="polite">Open your palm</div>
 <div id="polar"><div class="pframe" id="pframe"><div class="pphoto" id="pphoto"><video id="polarv" playsinline muted></video><img id="polari" alt=""><i id="polarfl"></i></div><img class="pfimg" id="pfimg" alt=""><div class="pcap"><b id="pcT"></b><span id="pcD"></span></div><div id="pstk"></div></div><div class="ptray" id="ptray"></div><div class="row"><button class="btn main" id="pshot">Shoot</button><button class="btn" id="pretake">Retake</button><button class="btn" id="psave">Save</button><button class="btn" id="pclose">Close</button></div></div><button class="btn" id="cam">Camera</button><canvas id="sand"></canvas><canvas id="camsil"></canvas><canvas id="camhand"></canvas><video id="camv" playsinline muted></video><div id="ctip"></div><div id="csheet"><div class="cgrab" id="cgrab"></div><div class="chead"><div><button class="btn sm" id="cdreset">Reset</button><button class="btn sm main" id="cdone">Done</button></div></div><div class="crow"><div class="ctiles" id="ctiles"></div><i class="cdiv"></i><div class="cshapes" id="cshapes" aria-label="Shape"></div></div><button class="cmore" id="cmore">다른 동물 보기 ▾</button><div class="ctiles" id="ctiles2"></div></div>
 <div id="logo"><img src="title.svg?v=3" alt="Tiny World"></div>
 <div id="hm"><button id="hmb" aria-label="Menu" aria-expanded="false" title="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg></button><div id="hmlist"><button id="hmbirth" data-l="Birth date" aria-label="Re-enter birth date"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg></button><button id="hmabout" data-l="About Tiny World" aria-label="About Tiny World"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></button></div></div>
@@ -1579,10 +1603,11 @@ const RC = (() => {
   const xf = (q, t) => { const p = pose(q, t); return `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.r.toFixed(1)}) scale(${(p.s / 100).toFixed(3)})`; };
   const api = { last: null, tiles: [], end: 0, xf, tend: 0, alpha: t => Math.max(0, Math.min(1, (t - api.tend + 200) / 900)) };   // alpha: 글자(타이틀·통계)는 만다라가 다 모여 알파벳이 만들어질 때쯤 서서히 나타남
   api.build = (w, hl, fmt = 'poster', ex = false, VW = 1600, VH = 1000) => {   // fmt 'poster' = 1080×1920 (PNG 저장·좁은 화면), 'web' = VW×VH 가로 화면 꽉 채움. ex = 저장용 (화면 애니메이션 상태는 건드리지 않음)
-    const web = fmt === 'web', W = web ? VW : 1080, H = web ? VH : 1920; if (!ex) api.last = { w, hl };
+    const web = fmt === 'web', tall = fmt === 'tall', W = web ? VW : 1080, H = web || tall ? VH : 1920; if (!ex) api.last = { w, hl };
+    let CT = null; if (tall) { const k = 1080 / innerWidth, tp = 76 * k, bt = 140 * k, av = H - tp - bt, sc = Math.min(1, av / 1730); CT = { s: sc, x: 540 * (1 - sc), y: tp + (av - 1730 * sc) / 2 - 40 * sc }; }   // 세로 화면 전체: 포스터 내용(y 40~1770)을 위 Back, 아래 버튼 사이에 맞춰 넣음
     const R = rng(w.y * 100 + w.m + 11), TR = rng(w.y * 100 + w.m + 7), specs = w.per.map(x => x.sp), cap = c => hslMix(c, c, 0, .92, .7), top = w.top, word = MON[w.m - 1].toUpperCase(), mon = MON[w.m - 1];
     MOD_HIDE = true; const art = specs.map((sp, i) => ({ inner: mandalaInner(sp, 'rcd' + i, 1), box: mandalaView(sp).box })); MOD_HIDE = false;   // 일별 만다라: 모듈은 빼고 윤곽·배경색만
-    const tiles = ex ? [] : (api.tiles = []), chs = word.split(''), nC = chs.length, span = nC * LET.cols + (nC - 1) * LET.gapK, pc = web ? Math.min(29, W * .45 / span) : LET.w / span, lw = LET.cols * pc, lh = LET.rows * pc, mx = web ? W / 2 : LET.cx, my = web ? 330 : LET.cy, dots = chs.map(pixelDots), SC = scatter(dots.reduce((a, d) => a + d.length, 0), TR, W, H, web ? 90 : 130);
+    const tiles = ex ? [] : (api.tiles = []), chs = word.split(''), nC = chs.length, span = nC * LET.cols + (nC - 1) * LET.gapK, pc = web ? Math.min(29, W * .45 / span) : LET.w / span, lw = LET.cols * pc, lh = LET.rows * pc, mx = web ? W / 2 : LET.cx, my = web ? 330 : LET.cy, dots = chs.map(pixelDots), SC = scatter(dots.reduce((a, d) => a + d.length, 0), TR, W, H, web ? 90 : 130).map(([x, y]) => CT ? [(x - CT.x) / CT.s, (y - CT.y) / CT.s] : [x, y]);   // 세로 전체 화면: 흩어진 만다라는 화면 전체에 퍼지게
     let g = 0;   // 날짜는 글자를 가로질러 이어서 1일부터 차례로 (점이 달 일수보다 많으면 다시 1일부터)
     chs.forEach((ch, li) => { const lx = mx - (nC * lw + (nC - 1) * LET.gapK * pc) / 2 + li * (lw + LET.gapK * pc), ly = my - lh / 2; dots[li].forEach(([c, r]) => { tiles.push({ day: g % w.dim + 1, tx: lx + (c + .5) * pc + (TR() - .5) * TILE.jit * 2, ty: ly + (r + .5) * pc + (TR() - .5) * TILE.jit * 2, tr: (TR() - .5) * TILE.rot * 2, ts: pc * LET.tileK * (.96 + TR() * .08), sx: SC[g][0], sy: SC[g][1], sr: (TR() - .5) * 400, ss: (web ? 80 : 66) * (SCAT.min + TR() * (SCAT.max - SCAT.min)), delay: g * 24 + TR() * 260, ph: TR() * 6.28 }); g++; }); });
     const tend = TL.hold + TL.dur + Math.max(...tiles.map(q => q.delay)); if (!ex) { api.tend = tend; api.end = tend + 1000; }
@@ -1606,8 +1631,8 @@ const RC = (() => {
     const a0 = api.alpha(1e9).toFixed(2);
     const statsG = stats;
     return `${bgGrad(w.order, W, H)}${stars}<defs>${syms}${grain}</defs>
-    <g>${tl}</g>
-    <g class="rctx" opacity="${a0}">${web ? T(W / 2, 106, 'MONTHLY RECAP', 30, 'fw3 rctitle', INK, 'middle', 'letter-spacing="10"') : T(70, 96, 'MONTHLY RECAP', 40, 'fw3 rctitle', INK, 'start', 'letter-spacing="10"')}<g transform="translate(0 ${web ? -100 : 0})">${statsG}</g></g>
+    ${CT ? `<g transform="translate(${CT.x.toFixed(1)} ${CT.y.toFixed(1)}) scale(${CT.s.toFixed(4)})">` : ''}<g>${tl}</g>
+    <g class="rctx" opacity="${a0}">${web ? T(W / 2, 106, 'MONTHLY RECAP', 30, 'fw3 rctitle', INK, 'middle', 'letter-spacing="10"') : T(70, 96, 'MONTHLY RECAP', 40, 'fw3 rctitle', INK, 'start', 'letter-spacing="10"')}<g transform="translate(0 ${web ? -100 : 0})">${statsG}</g></g>${CT ? '</g>' : ''}
     ${ex ? T(540, 1828, 'Tiny World', 34, 'fw3', INK, 'middle', 'letter-spacing="10"') : ''}
     <rect width="${W}" height="${H}" filter="url(#rcgr)" opacity=".1" style="mix-blend-mode:multiply;pointer-events:none"/>`;
   };
@@ -1619,10 +1644,10 @@ function wrapHTML(w) {   // 1080×1920 (9:16): 일별 만다라가 흩어졌다�
     const lg = readLog(w.y, w.m); let act = null; Object.keys(lg).forEach(k => { if (lg[k] > 0 && (!act || lg[k] > act.n || (lg[k] === act.n && +k > act.d))) act = { d: +k, n: lg[k] }; });   // 가장 많이 만진 날
     return { bal, act };
   })();
-  const web = innerWidth / innerHeight >= 1.2, VH = 1000, VW = Math.round(VH * innerWidth / innerHeight);   // 가로 화면이면 화면 전체를 쓰는 웹 레이아웃, 세로·좁은 화면이면 9:16 포스터
-  $('wrap').classList.toggle('web', web);
+  const web = innerWidth / innerHeight >= 1.2, VH = web ? 1000 : Math.round(1080 * innerHeight / innerWidth), VW = web ? Math.round(VH * innerWidth / innerHeight) : 1080;   // 가로 화면: 웹 레이아웃, 세로 화면: 포스터 구성을 화면 전체에 (PNG 저장은 9:16 포스터 그대로)
+  $('wrap').classList.add('web'); $('wrap').classList.toggle('tall', !web);
   return `<button class="back" id="wclose">← Back</button>
-  <div class="wcol"><div class="wart"><svg viewBox="0 0 ${web ? VW : 1080} ${web ? VH : 1920}" font-family="Bitcount Single, SUITE, sans-serif">${RC.build(w, hl, web ? 'web' : 'poster', false, VW, VH)}</svg></div>
+  <div class="wcol"><div class="wart"><svg viewBox="0 0 ${VW} ${VH}" font-family="Bitcount Single, SUITE, sans-serif">${RC.build(w, hl, web ? 'web' : 'tall', false, VW, VH)}</svg></div>
 </div>
   <div class="wbtns"><button class="btn main" id="wgo">Enter this month</button>
   <div class="wsub"><button class="btn wic" id="wreplay" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/></svg></button><button class="btn wic" id="wsave" title="Save PNG" aria-label="Save PNG"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></button></div></div>`;
@@ -2002,6 +2027,8 @@ function updatePalm() {   // 가운데 만다라 바로 아래(화면 아래쪽 
   if (wasHidden) b.style.transition = 'none';   // 처음 자리 잡을 때는 이동 애니메이션 없이 바로 그 위치에
   b.style.transform = `translate(${Math.round(r.left + r.width / 2 - innerWidth / 2)}px,${Math.round(y)}px)`;
   if (wasHidden) { void b.offsetWidth; b.style.transition = ''; b.classList.remove('fadein'); void b.offsetWidth; b.classList.add('fadein'); }
+  if (CAM.on && !b.classList.contains('on')) { const h = $('palmhint'); h.style.left = Math.round(r.left + r.width / 2) + 'px'; h.style.top = Math.round(r.top + r.height / 2) + 'px'; h.classList.remove('go'); void h.offsetWidth; h.classList.add('go'); }   // 카메라가 막 켜진 순간: 만다라 가운데에 Open your palm 을 잠깐
+  if (!CAM.on) $('palmhint').classList.remove('go');
   b.classList.toggle('on', !!CAM.on); b.classList.toggle('load', !!CAM.loading);
 }
 $('hmbirth').addEventListener('click', () => { hmClose(); enterInput(); });
