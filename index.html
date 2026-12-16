@@ -4,6 +4,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9edf8">   <!-- 폰 브라우저의 위·아래 바가 흰색이 아니라 앱 배경색을 따라가게 -->
 <title>Tiny World</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="180x180" href="favicon.png?v=2">
@@ -93,6 +94,7 @@
   :root{--ink:#4a3b5c;--dim:#6c5c89;--teal:#3fc9a4;--pink:#ffb3c7;--butter:#ffe29a;--b1:#fbe6f1;--b2:#dfe4fd;--b3:#dcf1f4;--b4:#fff4d8;--b5:#ffffff;--bgbase:#f8faff}
   html,body{font-family:'Montserrat','Gowun Dodum','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bgbase)}
   body,#polar{background:radial-gradient(100% 90% at 8% 12%,var(--b1) 0,transparent 100%),radial-gradient(100% 90% at 92% 90%,var(--b2) 0,transparent 100%),radial-gradient(75% 70% at 92% 10%,var(--b3) 0,transparent 100%),radial-gradient(75% 70% at 8% 92%,var(--b4) 0,transparent 100%),radial-gradient(60% 55% at 50% 50%,var(--b5) 0,transparent 100%),var(--bgbase)}
+  html{background:radial-gradient(100% 90% at 8% 12%,var(--b1) 0,transparent 100%),radial-gradient(100% 90% at 92% 90%,var(--b2) 0,transparent 100%),radial-gradient(75% 70% at 92% 10%,var(--b3) 0,transparent 100%),radial-gradient(75% 70% at 8% 92%,var(--b4) 0,transparent 100%),radial-gradient(60% 55% at 50% 50%,var(--b5) 0,transparent 100%),var(--bgbase);background-attachment:fixed}   /* 폰 브라우저의 위·아래 바가 html 배경을 따라 흰색으로 보이던 것: html 에도 같은 배경 그라데이션 */
   body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29  0 0 0 0 .23  0 0 0 0 .36  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}   /* 배경 그레인: 화면 전체에 얇은 종이 결 (GRAIN 세기는 opacity) */
   #stars circle{fill:#aeb4f5}
   #deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -152,7 +154,7 @@
   input[type=date],input[type=time]{background:#fffaf4;color:var(--ink);border:1.5px solid var(--ink);color-scheme:light;border-radius:14px}
   #form.card,#form input[type=date],#form input[type=time]{border-radius:0}
   #form.card{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}   /* 흰 배경에 투명도 + 살짝 블러 */   /* 생년월일 입력 페이지: 박스 라운딩 없음 */
-  #form input[type=date],#form input[type=time]{background:rgba(255,250,244,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}   /* 입력칸도 배경 투명도(.4) + 살짝 블러: 카드 뒤 번짐이 비침 */
+  #form input[type=date],#form input[type=time]{text-align:left;background:rgba(255,250,244,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}   /* 입력칸도 배경 투명도(.4) + 살짝 블러: 카드 뒤 번짐이 비침 */
   .note{color:var(--dim)}
   .err{color:#e0405e}
   .back{color:var(--dim)}
@@ -205,7 +207,7 @@
   .ctile.drag{opacity:.35}
   .ctile svg{width:60px;height:60px;display:block;pointer-events:none;transition:transform .18s}
   .ctile:hover svg{transform:scale(1.12)}
-  .ctile[data-a] svg,.cshape svg,.ptile[data-k="a"] svg{scale:var(--tf,1)}   /* 동물·윤곽 아이콘은 오행 모듈 크기에 맞춰 줄임 (JS 가 --tf 를 계산) */
+  .ctile[data-a] svg,.cshape svg{scale:var(--tf,1)}   /* 동물·윤곽 아이콘은 오행 모듈 크기에 맞춰 줄임 (JS 가 --tf 를 계산) */
   .ctile[data-e] svg{width:60px}
   .ctile span{font-size:11px;color:var(--ink)}
   .ctile em{font-style:normal;font-size:10px;background:var(--pink);border-radius:99px;padding:0 7px;color:var(--ink)}
@@ -251,7 +253,8 @@
   .stk.sel .h{display:block}
   .h.tl{left:-6px;top:-6px;cursor:nwse-resize}.h.tr{right:-6px;top:-6px;cursor:nesw-resize}.h.bl{left:-6px;bottom:-6px;cursor:nesw-resize}.h.br{right:-6px;bottom:-6px;cursor:nwse-resize}
   .h.rot{left:50%;top:-24px;margin-left:-5.5px;border-radius:50%;cursor:alias}
-  .h.del{left:50%;bottom:-24px;margin-left:-5.5px;border-radius:50%;cursor:pointer}
+  .h.del{left:50%;bottom:-34px;width:28px;height:28px;margin-left:-14px;border:0;border-radius:0;background:none;cursor:pointer;font:400 22px/1 sans-serif;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}   /* 지우기: 동그라미 없이 기본 × 만, 글자 칸 정중앙 */
+  .stk.sel .h.del{display:grid;place-items:center;padding-bottom:2px}
   .ptray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
   .ptile{width:54px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:14px;font-size:10px;color:var(--ink);cursor:pointer;transition:background .2s}
   .ptlabel{flex:0 0 100%;text-align:center;font-size:11px;letter-spacing:.12em;color:var(--dim);margin-bottom:2px}
@@ -311,6 +314,7 @@
   #logo img,.abtitle,.ititle img{cursor:pointer}#logo img{pointer-events:auto}   /* 어느 화면이든 상단 로고를 누르면 만다라가 펼쳐진 홈으로 (#logo 자체는 가로로 넓어서 터치를 막지 않게 그림만 눌림) */
   .ititle img{height:90px;width:auto;display:block;margin:0 auto}
   .ititle img{height:90px;width:auto;display:block;margin:0 auto}
+  #form input::-webkit-date-and-time-value{text-align:left;margin:0}   /* 아이폰은 날짜·시간 값을 가운데 정렬해 둠: 라벨과 같이 왼쪽 정렬 */
   #logo{position:fixed;left:0;right:0;top:calc(26px + env(safe-area-inset-top));z-index:21;display:none;justify-content:center;pointer-events:none;font-family:'Butterfly Kids','Bitcount Single',cursive!important;font-weight:400!important;font-size:34px;line-height:40px;color:var(--ink);letter-spacing:.02em}   /* 상단 중앙 로고 */
   #ubackBtn{top:calc(68px + env(safe-area-inset-top))}   /* 한 달 화면: 왼쪽 위 아이콘 줄 아래로 */
   #hm{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:22;display:none;flex-direction:column;align-items:flex-start;gap:4px}   /* 오른쪽 위 햄버거 메뉴 */
@@ -321,10 +325,12 @@
   #aboutpg{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;z-index:6}
   #aboutpg .back{position:fixed;left:14px;top:calc(26px + env(safe-area-inset-top));z-index:7}
   .abwrap{max-width:640px;margin:0 auto;padding:calc(72px + env(safe-area-inset-top)) 24px 96px;color:var(--ink);font:14px/1.85 'Montserrat','SUITE',sans-serif}
-  .abtitle{display:block;height:64px;margin:0 auto 6px}.abtag{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.08em;margin:0 0 44px}
-  .abwrap h2{margin:44px 0 12px;padding-top:18px;border-top:1.5px solid var(--ink);font:400 17px/1.3 'Montserrat','SUITE',sans-serif;letter-spacing:.05em}
+  .abtitle{display:block;height:64px;margin:0 auto 22px}.abtag{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.08em;margin:0 0 72px}   /* 로고와 문구 사이, 문구와 첫 구분선 사이를 넓힘 */
+  .abwrap .abs{margin:0 0 20px;padding:22px 22px 10px;background:rgba(255,255,255,.4);border-radius:0}   /* 섹션마다 흰색 반투명 네모 (모서리 둥글지 않게) */
+  .abwrap h2{margin:0 0 14px;padding:0;border:0;font:400 16px/1.3 'Montserrat','SUITE',sans-serif;letter-spacing:.05em}
   .abwrap .ablead{font-size:16px;line-height:1.7;font-weight:500;margin-bottom:16px}
-  .abwrap p{margin:0 0 12px;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}   /* 한글 단어가 줄 중간에서 끊기지 않게 (어절 단위 줄바꿈) */
+  .abwrap .nb{white-space:nowrap}
+  .abwrap p{margin:0 0 18px;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}   /* 한글 단어가 줄 중간에서 끊기지 않게 (어절 단위 줄바꿈) */
   .abels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
   .abel{position:relative;padding:14px 14px 12px 52px;border:1.5px solid var(--ink);background:rgba(255,255,255,.6)}
   .abel i{position:absolute;left:14px;top:16px;width:26px;height:26px;border-radius:50%}
@@ -382,7 +388,7 @@
   #loginpg,#aboutpg{z-index:35;background:radial-gradient(100% 90% at 8% 12%,var(--b1) 0,transparent 100%),radial-gradient(100% 90% at 92% 90%,var(--b2) 0,transparent 100%),radial-gradient(75% 70% at 92% 10%,var(--b3) 0,transparent 100%),radial-gradient(75% 70% at 8% 92%,var(--b4) 0,transparent 100%),radial-gradient(60% 55% at 50% 50%,var(--b5) 0,transparent 100%),var(--bgbase)}
   /* 모바일 전용 */
   @media(max-width:600px){
-    .ititle{margin-bottom:26px}.ititle img{height:58px}   /* 생년월일 화면 로고 작게 */
+    .ititle{margin-bottom:26px;transform:translateY(-32px)}.ititle img{height:58px}   /* 로고를 위로 (아래 입력칸 자리는 그대로) */   /* 생년월일 화면 로고 작게 */
     #input .center{padding-left:48px;padding-right:48px}   /* 입력칸 좌우 여백 넉넉하게 */
     #form.card{gap:10px}#form label{font-size:12px}#form input[type=date],#form input[type=time]{padding:8px 0;font-size:14px}
     .tfield .tchk{font-size:12px}
@@ -444,12 +450,14 @@
     <img class="abtitle" src="title.svg?v=3" alt="Tiny World">
     <p class="abtag">Tiny things forming a little world.</p>
 
-    <h2>What is Tiny World?</h2>
-    <p class="ablead">사주 오행을 통해 하루하루를 기록하고 나만의 작은 우주를 쌓아 가는 웹 서비스</p>
-    <p>생년월일시를 통해 그날의 기운을 분석하여 나에게 부족한 오행을 만다라로 채워 줍니다.<br>만다라를 직접 꾸미고 카메라를 통해 인터랙션하며 AR 폴라로이드와 월간 리캡으로 기록을 남길 수 있어요. 한 번 쓰고 끝나는 그래픽 툴이 아니라 쓸수록 나다워지는 우주를 만들어 갑니다.</p>
+    <section class="abs"><h2>What is Tiny World?</h2>
+    <p>생년월일시로 그날의 기운을 분석해서, 나에게 부족한 오행을 만다라로 채워 줘요.</p>
+    <p>만다라를 직접 꾸미고, 카메라로 인터랙션하고, <span class="nb">AR 폴라로이드</span>와 월간 리캡으로 기록을 남길 수 있어요.</p>
+    <p>한 번 쓰고 끝나는 그래픽 툴이 아니라, 쓸수록 나다워지는 우주를 만들어 가요.</p></section>
 
-    <h2>Keep your data</h2>
-    <p>이메일을 통해 로그인하면 내 활동 기록이 저장돼요. 다음에 같은 이메일로 접속하면 나만의 tiny world가 기다리고 있어요.</p>
+    <section class="abs"><h2>Keep your data</h2>
+    <p>이메일로 로그인하면 내 활동 기록이 저장돼요.</p>
+    <p>다음에 같은 이메일로 접속하면, 나만의 <span class="nb">tiny world</span>가 기다리고 있어요.</p></section>
     <button type="button" class="btn main" id="abtologin">Log in</button>
 
     <p class="abend"><span class="cpy">&copy;</span> 2026 Audrey. All rights reserved.<br><a href="mailto:audrey.xhx@gmail.com">audrey.xhx@gmail.com</a></p>
@@ -1013,7 +1021,7 @@ function unfoldMain() { // 오늘의 만다라가 안쪽에서 바깥으로 펼�
 }
 const BOTTOM_KEEP = 104;   // 화면 맨 아래에서 이만큼(px)은 작은 만다라가 들어가지 않음 (Customize 자리)
 function placeOrbs() { // 지난 날 행성은 오늘의 만다라를 둘러싼 타원 궤도를 돌며, 앞쪽(아래)은 크고 선명 / 뒤쪽(위)은 작고 흐리게
-  const W = innerWidth, H = innerHeight, cx = W / 2, cy0 = H / 2 + (W < 640 ? -44 : -36), cy = cy0 + ((H - $('csheet').offsetHeight) / 2 - cy0) * sheetT, Rx = W * (W < 640 ? .44 : .4), Ry = H * (W < 640 ? .36 : .3), t = performance.now() / 1000;   // 좁은 화면(세로로 긴 폰)은 궤도를 세로로 더 키우고 아래로 내려서, 아기 만다라가 가운데 만다라 아래쪽 빈 곳까지 넓게 퍼짐
+  const W = innerWidth, H = innerHeight, cx = W / 2, cy0 = H / 2 + (W < 640 ? -44 : -36), cy = cy0 + ((H - $('csheet').offsetHeight) / 2 - cy0) * sheetT, Rx = W * (W < 640 ? .7 : .4), Ry = H * (W < 640 ? .36 : .3), t = performance.now() / 1000;   // 좁은 화면(세로로 긴 폰)은 궤도를 가로(.44 에서 .7)·세로로 더 키우고 아래로 내려서, 아기 만다라 사이가 넓어지고 가운데 만다라 아래쪽 빈 곳까지 퍼짐. 모든 날이 한 화면에 안 보여도 옆으로 밀어 굴리며 찾음
   let TR = null;   // 오늘 이름표가 차지하는 사각형: 아기 만다라가 여기에 닿지 않게 밀어냄
   { const mo = orbs.find(q => q.main); if (mo && mo.tagEl && !mo.fl) { const tg = mo.tagEl.firstElementChild, tw = tg ? tg.offsetWidth : 100, th = tg ? tg.offsetHeight : 26, ms = 1 + ((MSZ && mo.sz ? MSZ / mo.sz : .88) - 1) * sheetT, top = cy + Math.sin(t * .8) * 5 + py * 10 + mo.sz * ms / 2 + 8, mx = cx + px * 10; TR = { l: mx - tw / 2 - 6, r: mx + tw / 2 + 6, t: top - 4, b: top + th + 4 }; } }
   let UI = null;   // 좌상단 버튼(메뉴, 궤도 아이콘) 영역: 행성이 이 위를 지나면 닿기 전에 부드럽게 사라져 버튼과 겹치지 않음
@@ -1253,7 +1261,7 @@ async function openPolar(w, spec) {
   $('pcT').textContent = POLA.title; $('pcD').textContent = POLA.date;
   STK.list.forEach(t => t.el.remove()); STK.list = []; STK.sel = null; stkAdd('m'); stkSelect(null);   // 처음엔 그날의 만다라가 사진 가운데에
   const need = [spec.primary, spec.secondary].filter(e => e != null);
-  $('ptray').innerHTML = `<div class="ptlabel">Tap to add stickers</div><div class="ptile" data-k="m"><svg viewBox="${mandalaView(spec).box}">${mandalaInner(spec, 'plt', 1, null, POLA.ov)}</svg></div>` + need.map(e => `<div class="ptile" data-k="e" data-e="${e}">${elTileSVG(e)}</div>`).join('') + recommendAnimals(spec).slice(0, 2).map(b => `<div class="ptile" data-k="a" data-e="${b}">${tileSVG(b)}</div>`).join('');   // 오늘 필요한 오행의 모듈 + 오늘 어울리는 동물
+  $('ptray').innerHTML = `<div class="ptlabel">Tap to add stickers</div><div class="ptile" data-k="m"><svg viewBox="${mandalaView(spec).box}">${mandalaInner(spec, 'plt', 1, null, POLA.ov)}</svg></div>` + need.map(e => `<div class="ptile" data-k="e" data-e="${e}">${elTileSVG(e, .92)}</div>`).join('') + recommendAnimals(spec).slice(0, 2).map(b => `<div class="ptile" data-k="a" data-e="${b}">${tileSVG(b)}</div>`).join('');   // 오늘 필요한 오행의 모듈 + 오늘 어울리는 동물
   $('polar').classList.remove('shot'); $('polar').classList.add('on'); POLA.t0 = performance.now(); if (!POLA.raf) polaLoop();
   try {
     POLA.stream = await getCam(1280, 960);
@@ -1454,7 +1462,7 @@ const elBox = e => {   // 그림 실제 크기(가장 긴 변)를 재서 보기 
 const elFill = () => { let s = 0; for (let e = 0; e < 5; e++) { elBox(e); s += EL_RAW[e] / 88; } return s / 5; };   // 기존 오행 모듈이 88칸을 채우던 평균 비율 = 모든 아이콘이 맞출 크기
 const EL_F = elFill();
 document.documentElement.style.setProperty('--tf', (EL_F / .85).toFixed(3));   // 동물·윤곽 아이콘(칸의 약 85%를 채움)을 EL_F 만큼으로 줄이는 배율
-const elTileSVG = e => { const c = elBox(e), side = EL_RAW[e] / EL_F, swo = e === 4 ? +(1.1 * side / (EL_RAW[3] / EL_F)).toFixed(3) : null;   // 수(물결)는 선이 2.1 이라 금(1.1)보다 진해 보임: 타일에서 화면에 그려지는 선 굵기가 금과 같아지게 (모듈마다 보기 영역 크기가 달라 그 비율만큼 보정)
+const elTileSVG = (e, fill = EL_F) => { const c = elBox(e), side = EL_RAW[e] / fill, swo = e === 4 ? +(1.1 * side / (EL_RAW[3] / EL_F)).toFixed(3) : null;   // 수(물결)는 선이 2.1 이라 금(1.1)보다 진해 보임: 타일에서 화면에 그려지는 선 굵기가 금과 같아지게 (모듈마다 보기 영역 크기가 달라 그 비율만큼 보정)
   return `<svg viewBox="${(c.cx - side / 2).toFixed(1)} ${(c.cy - side / 2).toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}">${elGroup(e, swo)}</svg>`; };   // 만다라 안과 같은 모양·선 굵기의 오행 모듈 하나
 function paintToday() {
   const o = todayOrb(); if (o) o.svg.innerHTML = mandalaInner(o.spec, o.uid, 1, o.main ? MAIN_ROT : null, TODAY_OV);
@@ -1677,10 +1685,10 @@ const RC = (() => {
   const api = { last: null, tiles: [], end: 0, xf, tend: 0, alpha: t => Math.max(0, Math.min(1, (t - api.tend + 200) / 900)) };   // alpha: 글자(타이틀·통계)는 만다라가 다 모여 알파벳이 만들어질 때쯤 서서히 나타남
   api.build = (w, hl, fmt = 'poster', ex = false, VW = 1600, VH = 1000) => {   // fmt 'poster' = 1080×1920 (PNG 저장·좁은 화면), 'web' = VW×VH 가로 화면 꽉 채움. ex = 저장용 (화면 애니메이션 상태는 건드리지 않음)
     const web = fmt === 'web', tall = fmt === 'tall', W = web ? VW : 1080, H = web || tall ? VH : 1920; if (!ex) api.last = { w, hl };
-    let CT = null; if (tall) { const k = 1080 / innerWidth, tp = 76 * k, bt = 140 * k, av = H - tp - bt, sc = Math.min(1, av / 1730); CT = { s: sc, x: 540 * (1 - sc), y: tp + (av - 1730 * sc) / 2 - 40 * sc }; }   // 세로 화면 전체: 포스터 내용(y 40~1770)을 위 Back, 아래 버튼 사이에 맞춰 넣음
+    let CT = null, dW = 0, dS = 0; if (tall) { const k = 1080 / innerWidth, tp = 76 * k, bt = 140 * k, av = H - tp - bt; dS = Math.min(Math.max(0, 1730 - av), 520); dW = dS * .4; const ch = 1730 - dS, sc = Math.min(1, av / ch); CT = { s: sc, x: 540 * (1 - sc), y: tp + (av - ch * sc) / 2 - 40 * sc }; }   // 위 Back·아래 버튼 사이에 높이가 모자라면 전체를 줄이지 않고(옆 여백이 커졌음) 글자와 통계 칸 사이 빈 공간을 먼저 줄임. 그래도 모자랄 때만 축소   // 세로 화면 전체: 포스터 내용(y 40~1770)을 위 Back, 아래 버튼 사이에 맞춰 넣음
     const R = rng(w.y * 100 + w.m + 11), TR = rng(w.y * 100 + w.m + 7), specs = w.per.map(x => x.sp), cap = c => hslMix(c, c, 0, .92, .7), top = w.top, word = MON[w.m - 1].toUpperCase(), mon = MON[w.m - 1];
     MOD_HIDE = true; const art = specs.map((sp, i) => ({ inner: mandalaInner(sp, 'rcd' + i, 1), box: mandalaView(sp).box })); MOD_HIDE = false;   // 일별 만다라: 모듈은 빼고 윤곽·배경색만
-    const tiles = ex ? [] : (api.tiles = []), chs = word.split(''), nC = chs.length, span = nC * LET.cols + (nC - 1) * LET.gapK, pc = web ? Math.min(29, W * .45 / span) : 860 / span,   /* 글자 도트 가로폭: 세로 화면과 저장 이미지 모두 860 (예전 640 은 너무 작았음) */ lw = LET.cols * pc, lh = LET.rows * pc, mx = web ? W / 2 : LET.cx, my = web ? 330 : LET.cy, dots = chs.map(pixelDots), SC = scatter(dots.reduce((a, d) => a + d.length, 0), TR, W, H, web ? 90 : 130).map(([x, y]) => CT ? [(x - CT.x) / CT.s, (y - CT.y) / CT.s] : [x, y]);   // 세로 전체 화면: 흩어진 만다라는 화면 전체에 퍼지게
+    const tiles = ex ? [] : (api.tiles = []), chs = word.split(''), nC = chs.length, span = nC * LET.cols + (nC - 1) * LET.gapK, pc = web ? Math.min(29, W * .45 / span) : 860 / span,   /* 글자 도트 가로폭: 세로 화면과 저장 이미지 모두 860 (예전 640 은 너무 작았음) */ lw = LET.cols * pc, lh = LET.rows * pc, mx = web ? W / 2 : LET.cx, my = web ? 330 : LET.cy - dW, dots = chs.map(pixelDots), SC = scatter(dots.reduce((a, d) => a + d.length, 0), TR, W, H, web ? 90 : 130).map(([x, y]) => CT ? [(x - CT.x) / CT.s, (y - CT.y) / CT.s] : [x, y]);   // 세로 전체 화면: 흩어진 만다라는 화면 전체에 퍼지게
     let g = 0;   // 날짜는 글자를 가로질러 이어서 1일부터 차례로 (점이 달 일수보다 많으면 다시 1일부터)
     chs.forEach((ch, li) => { const lx = mx - (nC * lw + (nC - 1) * LET.gapK * pc) / 2 + li * (lw + LET.gapK * pc), ly = my - lh / 2; dots[li].forEach(([c, r]) => { tiles.push({ day: g % w.dim + 1, tx: lx + (c + .5) * pc + (TR() - .5) * TILE.jit * 2, ty: ly + (r + .5) * pc + (TR() - .5) * TILE.jit * 2, tr: (TR() - .5) * TILE.rot * 2, ts: pc * LET.tileK * (.96 + TR() * .08), sx: SC[g][0], sy: SC[g][1], sr: (TR() - .5) * 400, ss: (web ? 80 : 66) * (SCAT.min + TR() * (SCAT.max - SCAT.min)), delay: g * 24 + TR() * 260, ph: TR() * 6.28 }); g++; }); });
     const tend = TL.hold + TL.dur + Math.max(...tiles.map(q => q.delay)); if (!ex) { api.tend = tend; api.end = tend + 1000; }
@@ -1697,7 +1705,7 @@ const RC = (() => {
         // A안: 글자 폭에 맞춘 한 줄 네 칸, 위에 작은 그림, 아래 라벨·값·설명, 칸 사이 얇은 선
       return `<g class="stat" data-tip="${tip}"><rect x="${cx - cw / 2}" y="700" width="${cw}" height="240" fill="transparent"/>${i ? `<line x1="${cx - cw / 2}" y1="730" x2="${cx - cw / 2}" y2="920" stroke="${INK}" stroke-opacity=".25" stroke-width="1.2"/>` : ''}${art(cx - 30, 714, 60)}${T(cx, 820, label.replace('MOST NEEDED ', 'NEEDED '), 12, 'fw3', DIM, 'middle', 'letter-spacing="3"')}${T(cx, 874, value, 34, 'fw3 rctitle', INK, 'middle')}${T(cx, 908, cap, 14, 'fw3', DIM, 'middle')}</g>`; };
     const cell = (x, y, label, art, value, cap, tip) => web ? cellA(x + y * 2, label, art, value, cap, tip) : `<g class="stat" data-tip="${tip}"><rect x="${x - 14}" y="${y - 34}" width="470" height="212" rx="22" fill="transparent"/>${T(x, y, label, 22, 'fw3', INK, 'start', 'letter-spacing="4"')}${art(x + 8, y + 40, 112)}${T(x + 140, y + 108, value, 64, 'fw3', INK, 'start', 'letter-spacing="-5"')}${T(x + 140, y + 156, cap, 26, 'fw3', DIM, 'start')}</g>`;
-    const CL = web ? [0, 1] : COL, RW = web ? [0, 1] : ROW;   // 웹(A안)에서는 칸 번호 (가로 0~1, 세로 0~1 → 0..3 순서)
+    const CL = web ? [0, 1] : COL, RW = web ? [0, 1] : ROW.map(r => r - dS);   // 웹(A안)에서는 칸 번호 (가로 0~1, 세로 0~1 → 0..3 순서)
     const stats = cell(CL[0], RW[0], 'BEST DAY', (x, y, z) => dayUse(hl.bal.d, x, y, z), `${mon} ${hl.bal.d}`, '✦ most balanced', '목·화·토·금·수 다섯 기운이 한쪽으로 쏠리지 않고 가장 고르게 모인 날이에요. 이 달에서 기운이 가장 안정적이었던 하루라, 이런 날의 리듬을 기억해 두면 좋아요.')
       + cell(CL[1], RW[0], 'MOST ACTIVE', hl.act ? (x, y, z) => dayUse(hl.act.d, x, y, z) : () => '', hl.act ? `${mon} ${hl.act.d}` : '—', hl.act ? `×${hl.act.n} interactions` : 'no interaction yet', hl.act ? `이 달에 만다라와 인터랙션을 가장 많이 한 날이에요(${hl.act.n}번). 마음이 가장 많이 움직였거나, 나를 꾸미고 싶었던 날일지도 몰라요.` : '이 달은 아직 인터랙션 기록이 없어요. 10월부터 하루하루 인터랙션 횟수를 기록해요.')
       + cell(CL[0], RW[1], 'MOST NEEDED ELEMENT', eIcon, shapeDays[fs].length + ' days', web ? EL[fs].name : '', `이번 달엔 ${shapeDays[fs].length}일 동안 ${EL[fs].name}(${EL[fs].kw}) 기운이 가장 모자랐어요. Tiny World가 그 빈자리를 ${EL[fs].name} 모듈로 채워 줬어요.`)
